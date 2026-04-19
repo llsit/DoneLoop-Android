@@ -2,8 +2,8 @@ package com.llsit.doneloopandroid.features.dashboard
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.llsit.doneloopandroid.data.AppUsageRepository
-import com.llsit.doneloopandroid.data.LimitsRepository
+import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
+import com.llsit.doneloopandroid.domain.repository.LimitsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

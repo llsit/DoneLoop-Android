@@ -1,4 +1,4 @@
-package com.llsit.doneloopandroid.data
+package com.llsit.doneloopandroid.domain.model
 
 import android.graphics.drawable.Drawable
 

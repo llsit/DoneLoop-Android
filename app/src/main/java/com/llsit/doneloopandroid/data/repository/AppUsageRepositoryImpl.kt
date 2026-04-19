@@ -1,4 +1,4 @@
-package com.llsit.doneloopandroid.data
+package com.llsit.doneloopandroid.data.repository
 
 import android.app.AppOpsManager
 import android.app.usage.UsageEvents
@@ -8,20 +8,19 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Process
+import com.llsit.doneloopandroid.domain.model.AppUsageStat
+import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
 import com.llsit.doneloopandroid.features.dashboard.DayUsage
 import java.util.Calendar
-import kotlin.collections.sumOf
 
-class AppUsageRepository(private val context: Context) {
+class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository {
 
     private val usageStatsManager =
         context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
 
     private val packageManager = context.packageManager
 
-    // ─── Permission check ─────────────────────────────────────────────────────
-
-    fun hasUsagePermission(): Boolean {
+    override fun hasUsagePermission(): Boolean {
         val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
         val mode = appOps.checkOpNoThrow(
             AppOpsManager.OPSTR_GET_USAGE_STATS,
@@ -31,36 +30,26 @@ class AppUsageRepository(private val context: Context) {
         return mode == AppOpsManager.MODE_ALLOWED
     }
 
-    // ─── Today ────────────────────────────────────────────────────────────────
-
-    fun getUsageToday(): List<AppUsageStat> {
+    override fun getUsageToday(): List<AppUsageStat> {
         val end = System.currentTimeMillis()
         val start = getStartOfDay()
         return queryUsage(start, end)
     }
 
-    // ─── Yesterday ────────────────────────────────────────────────────────────
-
-    fun getUsageYesterday(): List<AppUsageStat> {
+    override fun getUsageYesterday(): List<AppUsageStat> {
         val endOfYesterday = getStartOfDay() - 1
         val startOfYesterday = getStartOfDay(offsetDays = -1)
         return queryUsage(startOfYesterday, endOfYesterday)
     }
 
-    // ─── Single app (for limit checking) ──────────────────────────────────────
-
-    fun getUsageForApp(packageName: String): Long {
+    override fun getUsageForApp(packageName: String): Long {
         return getUsageToday()
             .find { it.packageName == packageName }
             ?.totalTimeMs ?: 0L
     }
 
-    // ─── Weekly totals (for bar chart) ────────────────────────────────────────
-
-    fun getWeeklyTotals(): List<DayUsage> {
-        val calendar = Calendar.getInstance()
+    override fun getWeeklyTotals(): List<DayUsage> {
         val dayLabels = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-        val todayDow = calendar.get(Calendar.DAY_OF_WEEK) // Sun=1 … Sat=7
 
         return (6 downTo 0).map { daysAgo ->
             val dayStart = getStartOfDay(offsetDays = -daysAgo)
@@ -80,9 +69,7 @@ class AppUsageRepository(private val context: Context) {
         }
     }
 
-    // ─── Pickups (launch count proxy) ─────────────────────────────────────────
-
-    fun getPickupsToday(): Int {
+    override fun getPickupsToday(): Int {
         val end = System.currentTimeMillis()
         val start = getStartOfDay()
 
@@ -99,15 +86,13 @@ class AppUsageRepository(private val context: Context) {
         return count
     }
 
-    // ─── Internal helpers ─────────────────────────────────────────────────────
-
     private fun queryUsage(start: Long, end: Long): List<AppUsageStat> {
         val stats = usageStatsManager.queryUsageStats(
             UsageStatsManager.INTERVAL_DAILY, start, end
         ) ?: return emptyList()
 
         return stats
-            .filter { it.totalTimeInForeground > 1000 } // filter noise < 1s
+            .filter { it.totalTimeInForeground > 1000 }
             .filter { isUserApp(it.packageName) }
             .map { stat ->
                 AppUsageStat(

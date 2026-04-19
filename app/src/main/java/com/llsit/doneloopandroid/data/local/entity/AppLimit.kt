@@ -12,3 +12,23 @@ data class AppLimit(
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )
+
+fun AppLimit.toDomain(): com.llsit.doneloopandroid.domain.model.AppLimit {
+    return com.llsit.doneloopandroid.domain.model.AppLimit(
+        packageName = packageName,
+        dailyLimitMs = dailyLimitMs,
+        isEnabled = isEnabled,
+        isBlockedInFocus = isBlockedInFocus,
+        updatedAt = updatedAt
+    )
+}
+
+fun com.llsit.doneloopandroid.domain.model.AppLimit.toEntity(): AppLimit {
+    return AppLimit(
+        packageName = packageName,
+        dailyLimitMs = dailyLimitMs,
+        isEnabled = isEnabled,
+        isBlockedInFocus = isBlockedInFocus,
+        updatedAt = updatedAt
+    )
+}

@@ -1,7 +1,9 @@
 package com.llsit.doneloopandroid.di
 
-import com.llsit.doneloopandroid.data.AppUsageRepository
-import com.llsit.doneloopandroid.data.LimitsRepository
+import com.llsit.doneloopandroid.data.repository.AppUsageRepositoryImpl
+import com.llsit.doneloopandroid.data.repository.LimitsRepositoryImpl
+import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
+import com.llsit.doneloopandroid.domain.repository.LimitsRepository
 import com.llsit.doneloopandroid.data.local.AppDatabase
 import com.llsit.doneloopandroid.features.main.MainViewModel
 import okhttp3.OkHttpClient
@@ -43,8 +45,8 @@ val databaseModule = module {
 }
 
 val repositoryModule = module {
-    single { AppUsageRepository(androidContext()) }
-    single { LimitsRepository(get()) }
+    single<AppUsageRepository> { AppUsageRepositoryImpl(androidContext()) }
+    single<LimitsRepository> { LimitsRepositoryImpl(get()) }
 }
 
 val viewModelModule = module {
