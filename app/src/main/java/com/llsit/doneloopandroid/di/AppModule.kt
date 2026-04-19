@@ -1,0 +1,55 @@
+package com.llsit.doneloopandroid.di
+
+import com.llsit.doneloopandroid.data.AppUsageRepository
+import com.llsit.doneloopandroid.data.LimitsRepository
+import com.llsit.doneloopandroid.data.local.AppDatabase
+import com.llsit.doneloopandroid.features.main.MainViewModel
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import org.koin.android.ext.koin.androidContext
+import org.koin.androidx.viewmodel.dsl.viewModelOf
+import org.koin.dsl.module
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
+val networkModule = module {
+    single {
+        HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        }
+    }
+
+    single {
+        OkHttpClient.Builder()
+            .addInterceptor(get<HttpLoggingInterceptor>())
+            .build()
+    }
+
+    single {
+        Retrofit.Builder()
+            .baseUrl("https://api.example.com/")
+            .client(get())
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+}
+
+val databaseModule = module {
+    // Database
+    single { AppDatabase.getInstance(androidContext()) }
+
+    // DAOs
+    single { get<AppDatabase>().limitsDao() }
+}
+
+val repositoryModule = module {
+    single { AppUsageRepository(androidContext()) }
+    single { LimitsRepository(get()) }
+}
+
+val viewModelModule = module {
+    viewModelOf(::MainViewModel)
+}
+
+val appModule =
+    listOf(networkModule, repositoryModule, viewModelModule, databaseModule, dashboardModule)

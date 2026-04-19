@@ -1,0 +1,20 @@
+package com.llsit.doneloopandroid.core
+
+import java.util.concurrent.TimeUnit
+import kotlin.math.abs
+
+fun Long.toHoursMinutes(): String {
+    val h = TimeUnit.MILLISECONDS.toHours(this)
+    val m = TimeUnit.MILLISECONDS.toMinutes(this) % 60
+    return if (h > 0) "${h}h ${m}m" else "${m}m"
+}
+
+fun Long.toDeltaString(): String {
+    val abs = abs(this)
+    return if (this <= 0) "-${abs.toHoursMinutes()}" else "+${abs.toHoursMinutes()}"
+}
+
+fun Long.toPercent(): String {
+    // compare vs yesterday baseline — pass yesterdayMs in for real use
+    return "—"
+}

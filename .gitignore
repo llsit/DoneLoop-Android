@@ -1,3 +1,4 @@
+# Android Studio / IntelliJ
 *.iml
 .gradle
 /local.properties
@@ -7,9 +8,25 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+/.idea/shelf
+/.idea/assetWizardSettings.xml
+/.idea/modules
+/.idea/vcs.xml
+/.idea/inspectionProfiles
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# Kotlin
+.kotlin/
+kotlin-daemon-embeddable-*.jar
+
+# Gradle
+.gradle/
+build/
+
+# User-specific / Local
+*.versions.toml.bak
