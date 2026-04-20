@@ -33,4 +33,6 @@
         </activity>
     </application>
 
+    <profileable android:shell="true" />
+
 </manifest>

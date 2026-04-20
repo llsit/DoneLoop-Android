@@ -1,15 +1,17 @@
 package com.llsit.doneloopandroid.di
 
+import com.llsit.doneloopandroid.data.local.AppDatabase
 import com.llsit.doneloopandroid.data.repository.AppUsageRepositoryImpl
 import com.llsit.doneloopandroid.data.repository.LimitsRepositoryImpl
 import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
 import com.llsit.doneloopandroid.domain.repository.LimitsRepository
-import com.llsit.doneloopandroid.data.local.AppDatabase
+import com.llsit.doneloopandroid.features.limits.LimitsViewModel
 import com.llsit.doneloopandroid.features.main.MainViewModel
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.viewmodel.dsl.viewModelOf
+import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -53,5 +55,16 @@ val viewModelModule = module {
     viewModelOf(::MainViewModel)
 }
 
+val limitsModule = module {
+    viewModel { LimitsViewModel(get(), get()) }
+}
+
 val appModule =
-    listOf(networkModule, repositoryModule, viewModelModule, databaseModule, dashboardModule)
+    listOf(
+        networkModule,
+        repositoryModule,
+        viewModelModule,
+        databaseModule,
+        limitsModule,
+        dashboardModule
+    )
