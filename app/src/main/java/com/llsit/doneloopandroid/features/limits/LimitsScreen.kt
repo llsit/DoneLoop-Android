@@ -28,8 +28,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.llsit.doneloopandroid.features.dashboard.Purple
+import com.llsit.doneloopandroid.ui.theme.TextPrimary
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -52,7 +53,8 @@ fun LimitsScreen(
                     IconButton(onClick = onPickApp) {
                         Icon(
                             Icons.Default.Add, contentDescription = "Add limit",
-                            tint = Purple)
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -64,7 +66,7 @@ fun LimitsScreen(
 
         if (uiState.isLoading) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Purple)
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             }
             return@Scaffold
         }
@@ -118,14 +120,13 @@ fun LimitsScreen(
             }
 
             if (uiState.activeLimits.isEmpty() && uiState.pausedLimits.isEmpty()) {
-                EmptyLimitsState(onAdd = onPickApp)
+//                EmptyLimitsState(onAdd = onPickApp)
             }
 
             Spacer(Modifier.height(80.dp))
         }
     }
 
-    // Bottom sheet
     sheetTarget?.let { target ->
         ModalBottomSheet(
             onDismissRequest = { viewModel.closeSheet() },
@@ -144,4 +145,15 @@ fun LimitsScreen(
             )
         }
     }
+}
+
+@Composable
+fun SectionLabel(text: String) {
+    Text(
+        text = text,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.Medium,
+        color = TextPrimary,
+        modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp)
+    )
 }

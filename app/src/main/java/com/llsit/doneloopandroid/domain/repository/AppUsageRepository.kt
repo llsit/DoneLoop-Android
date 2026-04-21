@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.domain.repository
 
+import android.graphics.drawable.Drawable
 import com.llsit.doneloopandroid.domain.model.AppUsageStat
 import com.llsit.doneloopandroid.features.dashboard.DayUsage
 
@@ -10,4 +11,6 @@ interface AppUsageRepository {
     fun getUsageForApp(packageName: String): Long
     fun getWeeklyTotals(): List<DayUsage>
     fun getPickupsToday(): Int
+    fun getAppLabel(packageName: String): String
+    fun getAppIcon(packageName: String): Drawable?
 }

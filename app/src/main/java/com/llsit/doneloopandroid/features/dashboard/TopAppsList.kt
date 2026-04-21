@@ -41,7 +41,7 @@ fun TopAppsList(apps: List<AppUsageItem>, onSeeAll: () -> Unit) {
             Text(
                 "See all",
                 fontSize = 12.sp,
-                color = Purple,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.clickable { onSeeAll() }
             )
         }
@@ -112,7 +112,7 @@ fun AppUsageRow(app: AppUsageItem) {
                     .fillMaxWidth()
                     .height(4.dp)
                     .clip(RoundedCornerShape(4.dp)),
-                color = if (isOverLimit) Color(0xFFE24B4A) else Purple,
+                color = if (isOverLimit) Color(0xFFE24B4A) else MaterialTheme.colorScheme.primary,
                 trackColor = MaterialTheme.colorScheme.surfaceVariant
             )
         }
@@ -129,7 +129,7 @@ fun AppUsageRow(app: AppUsageItem) {
 
 @Composable
 fun LimitBadge(text: String, isOver: Boolean) {
-    val bg = if (isOver) Color(0xFFFCEBEB) else PurpleLight
+    val bg = if (isOver) Color(0xFFFCEBEB) else MaterialTheme.colorScheme.primary
     val textColor = if (isOver) Color(0xFF791F1F) else Color(0xFF3C3489)
     Surface(shape = RoundedCornerShape(6.dp), color = bg) {
         Text(

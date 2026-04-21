@@ -117,7 +117,7 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
         }
     }
 
-    private fun getAppLabel(packageName: String): String {
+    override fun getAppLabel(packageName: String): String {
         return try {
             val info = packageManager.getApplicationInfo(packageName, 0)
             packageManager.getApplicationLabel(info).toString()
@@ -126,7 +126,7 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
         }
     }
 
-    private fun getAppIcon(packageName: String): Drawable? {
+    override fun getAppIcon(packageName: String): Drawable? {
         return try {
             packageManager.getApplicationIcon(packageName)
         } catch (e: PackageManager.NameNotFoundException) {

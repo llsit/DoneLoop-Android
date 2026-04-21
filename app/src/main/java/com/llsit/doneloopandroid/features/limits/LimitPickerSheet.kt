@@ -34,7 +34,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.llsit.doneloopandroid.core.toHoursMinutes
-import com.llsit.doneloopandroid.features.dashboard.Purple
 
 @Composable
 fun LimitPickerSheet(
@@ -77,7 +76,7 @@ fun LimitPickerSheet(
             text = (sliderMinutes.toLong() * 60_000).toHoursMinutes(),
             fontSize = 40.sp,
             fontWeight = FontWeight.Medium,
-            color = Purple,
+            color = MaterialTheme.colorScheme.primary,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 8.dp),
@@ -91,8 +90,8 @@ fun LimitPickerSheet(
             valueRange = 5f..240f,
             steps = 46,  // 5-min increments
             colors = SliderDefaults.colors(
-                thumbColor = Purple,
-                activeTrackColor = Purple,
+                thumbColor = MaterialTheme.colorScheme.primary,
+                activeTrackColor = MaterialTheme.colorScheme.primary,
                 inactiveTrackColor = Color(0xFFEEEDFE)
             )
         )
@@ -142,7 +141,7 @@ fun LimitPickerSheet(
                 checked = blockInFocus,
                 onCheckedChange = { blockInFocus = it },
                 colors = SwitchDefaults.colors(
-                    checkedTrackColor = Purple,
+                    checkedTrackColor = MaterialTheme.colorScheme.primary,
                     checkedThumbColor = Color.White
                 )
             )
@@ -155,7 +154,7 @@ fun LimitPickerSheet(
             onClick = { onSave(sliderMinutes.toLong() * 60_000L, blockInFocus) },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Purple)
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
         ) {
             Text("Save limit", fontSize = 14.sp)
         }

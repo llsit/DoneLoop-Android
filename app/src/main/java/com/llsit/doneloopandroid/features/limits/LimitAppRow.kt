@@ -28,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.llsit.doneloopandroid.core.toHoursMinutes
-import com.llsit.doneloopandroid.features.dashboard.Purple
 
 @Composable
 fun LimitAppRow(
@@ -76,7 +75,7 @@ fun LimitAppRow(
                         .weight(1f)
                         .height(3.dp)
                         .clip(RoundedCornerShape(3.dp)),
-                    color = if (item.isOverLimit) Color(0xFFE24B4A) else Purple,
+                    color = if (item.isOverLimit) Color(0xFFE24B4A) else MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
                 Text(
@@ -107,7 +106,7 @@ fun LimitAppRow(
                 onCheckedChange = onToggle,
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color.White,
-                    checkedTrackColor = Purple,
+                    checkedTrackColor = MaterialTheme.colorScheme.primary,
                     uncheckedThumbColor = Color.White,
                     uncheckedTrackColor = MaterialTheme.colorScheme.outline
                 ),

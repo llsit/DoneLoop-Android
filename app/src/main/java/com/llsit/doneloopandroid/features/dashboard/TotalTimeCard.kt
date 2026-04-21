@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,9 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.llsit.doneloopandroid.core.toHoursMinutes
-
-val Purple = Color(0xFF534AB7)
-val PurpleLight = Color(0xFFEEEDFE)
 
 @Composable
 fun TotalTimeCard(totalMs: Long, goalMs: Long) {
@@ -35,7 +33,7 @@ fun TotalTimeCard(totalMs: Long, goalMs: Long) {
             .fillMaxWidth()
             .padding(16.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(Purple)
+            .background(MaterialTheme.colorScheme.primary)
             .padding(20.dp)
     ) {
         Canvas(modifier = Modifier.matchParentSize()) {

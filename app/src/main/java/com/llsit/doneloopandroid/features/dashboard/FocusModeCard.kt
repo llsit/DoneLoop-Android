@@ -40,7 +40,7 @@ fun FocusModeCard(onStart: () -> Unit) {
         }
         Button(
             onClick = onStart,
-            colors = ButtonDefaults.buttonColors(containerColor = Purple),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
             shape = RoundedCornerShape(8.dp)
         ) {
             Text("Start", fontSize = 13.sp)
