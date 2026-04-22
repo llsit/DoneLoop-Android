@@ -22,9 +22,7 @@ fun OnboardingScreen(
     onComplete: () -> Unit,
     viewModel: OnboardingViewModel = koinViewModel()
 ) {
-    val currentPage by viewModel.currentPage.collectAsStateWithLifecycle()
-    val hasUsage by viewModel.hasUsagePermission.collectAsStateWithLifecycle()
-    val hasAccessibility by viewModel.hasAccessibilityPermission.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     // Recheck permissions when screen resumes from settings
@@ -64,11 +62,11 @@ fun OnboardingScreen(
             .background(Cream)
     ) {
         when {
-            currentPage < pages.size -> {
+            uiState.currentPage < pages.size -> {
                 OnboardingPageContent(
-                    page = pages[currentPage],
-                    currentIndex = currentPage,
-                    totalPages = viewModel.totalPages,
+                    page = pages[uiState.currentPage],
+                    currentIndex = uiState.currentPage,
+                    totalPages = uiState.totalPages,
                     onNext = { viewModel.nextPage() },
                     onSkip = {
                         viewModel.completeOnboarding()
@@ -79,10 +77,10 @@ fun OnboardingScreen(
 
             else -> {
                 PermissionsPageContent(
-                    currentIndex = currentPage,
-                    totalPages = viewModel.totalPages,
-                    hasUsage = hasUsage,
-                    hasAccessibility = hasAccessibility,
+                    currentIndex = uiState.currentPage,
+                    totalPages = uiState.totalPages,
+                    hasUsage = uiState.hasUsagePermission,
+                    hasAccessibility = uiState.hasAccessibilityPermission,
                     onGrantUsage = {
                         context.startActivity(
                             Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {

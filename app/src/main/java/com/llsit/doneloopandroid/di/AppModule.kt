@@ -1,5 +1,8 @@
 package com.llsit.doneloopandroid.di
 
+import android.app.AppOpsManager
+import android.content.Context
+import android.content.SharedPreferences
 import com.llsit.doneloopandroid.data.local.AppDatabase
 import com.llsit.doneloopandroid.data.repository.AppUsageRepositoryImpl
 import com.llsit.doneloopandroid.data.repository.LimitsRepositoryImpl
@@ -47,6 +50,15 @@ val databaseModule = module {
     single { get<AppDatabase>().limitsDao() }
 }
 
+val storageModule = module {
+    single<SharedPreferences> {
+        androidContext().getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
+    }
+    single {
+        androidContext().getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+    }
+}
+
 val repositoryModule = module {
     single<AppUsageRepository> { AppUsageRepositoryImpl(androidContext()) }
     single<LimitsRepository> { LimitsRepositoryImpl(get()) }
@@ -61,7 +73,7 @@ val limitsModule = module {
 }
 
 val onboardingModule = module {
-    viewModel { OnboardingViewModel(androidContext()) }
+    viewModel { OnboardingViewModel(get(), get(), androidContext().packageName) }
 }
 
 val appModule =
@@ -70,6 +82,7 @@ val appModule =
         repositoryModule,
         viewModelModule,
         databaseModule,
+        storageModule,
         limitsModule,
         dashboardModule,
         onboardingModule

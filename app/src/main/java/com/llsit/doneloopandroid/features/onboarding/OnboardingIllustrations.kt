@@ -91,8 +91,8 @@ fun IllustrationTrack() {
         contentAlignment = Alignment.Center
     ) {
         Canvas(modifier = Modifier.size(90.dp)) {
-            val cx = 45.dp.toPx();
-            val cy = 42.dp.toPx();
+            val cx = 45.dp.toPx()
+            val cy = 42.dp.toPx()
             val r = 26.dp.toPx()
             val stroke = 5.dp.toPx()
             // Ring track
@@ -138,41 +138,41 @@ fun IllustrationLimits() {
                 color = CreamCard,
                 size = Size(60.dp.toPx(), 36.dp.toPx()),
                 topLeft = Offset(15.dp.toPx(), 28.dp.toPx()),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(8.dp.toPx())
+                cornerRadius = CornerRadius(8.dp.toPx())
             )
             // Card header
             drawRoundRect(
                 color = CreamBorder,
                 size = Size(60.dp.toPx(), 14.dp.toPx()),
                 topLeft = Offset(15.dp.toPx(), 28.dp.toPx()),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(8.dp.toPx())
+                cornerRadius = CornerRadius(8.dp.toPx())
             )
             // App name line
             drawRoundRect(
                 color = TextSecondary,
                 size = Size(20.dp.toPx(), 4.dp.toPx()),
                 topLeft = Offset(22.dp.toPx(), 32.dp.toPx()),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx())
+                cornerRadius = CornerRadius(2.dp.toPx())
             )
             // Progress bar (amber)
             drawRoundRect(
                 color = CreamBorder,
                 size = Size(30.dp.toPx(), 3.dp.toPx()),
                 topLeft = Offset(22.dp.toPx(), 46.dp.toPx()),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.5.dp.toPx())
+                cornerRadius = CornerRadius(1.5.dp.toPx())
             )
             drawRoundRect(
                 color = Amber,
                 size = Size(20.dp.toPx(), 3.dp.toPx()),
                 topLeft = Offset(22.dp.toPx(), 46.dp.toPx()),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.5.dp.toPx())
+                cornerRadius = CornerRadius(1.5.dp.toPx())
             )
             // Toggle
             drawRoundRect(
                 color = DarkSurface,
                 size = Size(10.dp.toPx(), 14.dp.toPx()),
                 topLeft = Offset(58.dp.toPx(), 44.dp.toPx()),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(5.dp.toPx())
+                cornerRadius = CornerRadius(5.dp.toPx())
             )
             drawCircle(
                 color = Amber, radius = 2.5.dp.toPx(),

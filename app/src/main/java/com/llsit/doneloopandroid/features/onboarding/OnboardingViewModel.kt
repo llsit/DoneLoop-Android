@@ -1,7 +1,9 @@
 package com.llsit.doneloopandroid.features.onboarding
 
 import android.app.AppOpsManager
-import android.content.Context
+import android.content.SharedPreferences
+import android.os.Process
+import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import com.llsit.doneloopandroid.core.service.BlockerAccessibilityService
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -10,53 +12,59 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 class OnboardingViewModel(
-    private val context: Context
+    private val prefs: SharedPreferences,
+    private val appOps: AppOpsManager,
+    private val packageName: String
 ) : ViewModel() {
 
-    private val prefs = context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
-
-    private val _currentPage = MutableStateFlow(0)
-    val currentPage: StateFlow<Int> = _currentPage.asStateFlow()
-
-    val totalPages = 4  // welcome, track, limits, permissions
-
-    val hasUsagePermission: StateFlow<Boolean> = MutableStateFlow(checkUsagePermission())
-    val hasAccessibilityPermission: StateFlow<Boolean> = MutableStateFlow(
-        BlockerAccessibilityService.isRunning
+    private val _uiState = MutableStateFlow(
+        OnboardingUiState(
+            hasUsagePermission = checkUsagePermission(),
+            hasAccessibilityPermission = BlockerAccessibilityService.isRunning
+        )
     )
+    val uiState: StateFlow<OnboardingUiState> = _uiState.asStateFlow()
 
     fun nextPage() {
-        if (_currentPage.value < totalPages - 1) {
-            _currentPage.update { it + 1 }
+        _uiState.update { state ->
+            if (state.currentPage < state.totalPages - 1) {
+                state.copy(currentPage = state.currentPage + 1)
+            } else state
         }
     }
 
     fun previousPage() {
-        if (_currentPage.value > 0) {
-            _currentPage.update { it - 1 }
+        _uiState.update { state ->
+            if (state.currentPage > 0) {
+                state.copy(currentPage = state.currentPage - 1)
+            } else state
         }
     }
 
     fun goToPage(page: Int) {
-        _currentPage.value = page.coerceIn(0, totalPages - 1)
+        _uiState.update { state ->
+            state.copy(currentPage = page.coerceIn(0, state.totalPages - 1))
+        }
     }
 
     fun completeOnboarding() {
-        prefs.edit().putBoolean("onboarding_done", true).apply()
+        prefs.edit { putBoolean("onboarding_done", true) }
     }
 
     fun recheckPermissions() {
-        (hasUsagePermission as MutableStateFlow).value = checkUsagePermission()
-        (hasAccessibilityPermission as MutableStateFlow).value =
-            BlockerAccessibilityService.isRunning
+        _uiState.update { state ->
+            state.copy(
+                hasUsagePermission = checkUsagePermission(),
+                hasAccessibilityPermission = BlockerAccessibilityService.isRunning
+            )
+        }
     }
 
     private fun checkUsagePermission(): Boolean {
-        val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
         val mode = appOps.checkOpNoThrow(
             AppOpsManager.OPSTR_GET_USAGE_STATS,
-            android.os.Process.myUid(),
-            context.packageName
+            Process.myUid(),
+            packageName
         )
         return mode == AppOpsManager.MODE_ALLOWED
     }

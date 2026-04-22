@@ -79,7 +79,7 @@ val LocalNavigator = compositionLocalOf<AppNavigator> {
 
 @Composable
 fun rememberAppNavigator(startOnboarding: Boolean): AppNavigator {
-    val rootBackStack = rememberNavBackStack(if (!startOnboarding) OnboardingKey else DashboardKey)
+    val rootBackStack = rememberNavBackStack(if (startOnboarding) OnboardingKey else DashboardKey)
     val dashboardBackStack = rememberNavBackStack(DashboardKey)
     val limitsBackStack = rememberNavBackStack(LimitsKey)
     val focusBackStack = rememberNavBackStack(FocusKey)
