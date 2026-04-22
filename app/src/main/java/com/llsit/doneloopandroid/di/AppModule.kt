@@ -7,6 +7,7 @@ import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
 import com.llsit.doneloopandroid.domain.repository.LimitsRepository
 import com.llsit.doneloopandroid.features.limits.LimitsViewModel
 import com.llsit.doneloopandroid.features.main.MainViewModel
+import com.llsit.doneloopandroid.features.onboarding.OnboardingViewModel
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.android.ext.koin.androidContext
@@ -59,6 +60,10 @@ val limitsModule = module {
     viewModel { LimitsViewModel(get(), get()) }
 }
 
+val onboardingModule = module {
+    viewModel { OnboardingViewModel(androidContext()) }
+}
+
 val appModule =
     listOf(
         networkModule,
@@ -66,5 +71,6 @@ val appModule =
         viewModelModule,
         databaseModule,
         limitsModule,
-        dashboardModule
+        dashboardModule,
+        onboardingModule
     )

@@ -14,7 +14,9 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun DashboardScreen(
-    viewModel: DashboardViewModel = koinViewModel()
+    viewModel: DashboardViewModel = koinViewModel(),
+    onSeeAllApps: () -> Unit,
+    onStartFocus: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -36,8 +38,8 @@ fun DashboardScreen(
         WeeklyBarChart(weeklyData = uiState.weeklyData)
         TopAppsList(
             apps = uiState.topApps,
-            onSeeAll = { /* navigate */ }
+            onSeeAll = { onSeeAllApps() }
         )
-        FocusModeCard(onStart = { /* navigate to focus */ })
+        FocusModeCard(onStart = { onStartFocus() })
     }
 }

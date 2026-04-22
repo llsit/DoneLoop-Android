@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid
 
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,6 +12,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -18,7 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.llsit.doneloopandroid.core.UiState
-import com.llsit.doneloopandroid.features.dashboard.DashboardScreen
+import com.llsit.doneloopandroid.core.navigation.LocalNavigator
+import com.llsit.doneloopandroid.core.navigation.RootNavDisplay
+import com.llsit.doneloopandroid.core.navigation.rememberAppNavigator
 import com.llsit.doneloopandroid.features.main.MainViewModel
 import com.llsit.doneloopandroid.ui.theme.DoneLoopAndroidTheme
 import org.koin.androidx.compose.koinViewModel
@@ -30,16 +34,17 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             DoneLoopAndroidTheme {
-                MainScreen()
+                val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
+
+                MainScreen(prefs)
             }
         }
     }
 }
 
 @Composable
-fun MainScreen(viewModel: MainViewModel = koinViewModel()) {
+fun MainScreen(prefs: SharedPreferences, viewModel: MainViewModel = koinViewModel()) {
     val uiState by viewModel.uiState.collectAsState()
-
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Box(
             modifier = Modifier
@@ -57,7 +62,13 @@ fun MainScreen(viewModel: MainViewModel = koinViewModel()) {
                 }
 
                 is UiState.Success -> {
-                    DashboardScreen()
+                    val onboardingDone = prefs.getBoolean("onboarding_done", false)
+
+                    val navigator = rememberAppNavigator(startOnboarding = !onboardingDone)
+
+                    CompositionLocalProvider(LocalNavigator provides navigator) {
+                        RootNavDisplay(navigator = navigator)
+                    }
                 }
 
                 is UiState.Error -> {
