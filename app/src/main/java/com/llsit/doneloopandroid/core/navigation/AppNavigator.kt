@@ -68,7 +68,9 @@ class AppNavigator(
     fun openAppLimitDetail(packageName: String) =
         limitsBackStack.add(AppLimitDetailKey(packageName))
 
-    fun openFocusSession(durationMinutes: Int) = focusBackStack.add(FocusActiveKey(durationMinutes))
+    fun openFocusSession(durationMinutes: Int, sessionId: Int) =
+        focusBackStack.add(FocusActiveKey(durationMinutes, sessionId))
+
     fun openInsightsDetail() = insightsBackStack.add(InsightsDetailKey)
 }
 

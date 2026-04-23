@@ -134,6 +134,23 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
         }
     }
 
+    override fun getAllInstalledApps(): List<AppUsageStat> {
+        return packageManager
+            .getInstalledApplications(PackageManager.GET_META_DATA)
+            .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 }
+            .filter { it.packageName != context.packageName }
+            .map { info ->
+                AppUsageStat(
+                    packageName = info.packageName,
+                    appName = packageManager.getApplicationLabel(info).toString(),
+                    icon = packageManager.getApplicationIcon(info.packageName),
+                    totalTimeMs = 0L,
+                    lastUsed = 0L
+                )
+            }
+            .sortedBy { it.appName }
+    }
+
     private fun getStartOfDay(offsetDays: Int = 0): Long {
         return Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 0)

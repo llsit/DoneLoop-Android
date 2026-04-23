@@ -5,12 +5,17 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.llsit.doneloopandroid.data.local.AppDatabase
 import com.llsit.doneloopandroid.data.repository.AppUsageRepositoryImpl
+import com.llsit.doneloopandroid.data.repository.FocusRepository
 import com.llsit.doneloopandroid.data.repository.LimitsRepositoryImpl
+import com.llsit.doneloopandroid.data.repository.SettingsRepository
 import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
 import com.llsit.doneloopandroid.domain.repository.LimitsRepository
+import com.llsit.doneloopandroid.features.focus.FocusViewModel
+import com.llsit.doneloopandroid.features.focusactive.FocusActiveViewModel
 import com.llsit.doneloopandroid.features.limits.LimitsViewModel
 import com.llsit.doneloopandroid.features.main.MainViewModel
 import com.llsit.doneloopandroid.features.onboarding.OnboardingViewModel
+import com.llsit.doneloopandroid.features.setting.SettingsViewModel
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.android.ext.koin.androidContext
@@ -62,6 +67,8 @@ val storageModule = module {
 val repositoryModule = module {
     single<AppUsageRepository> { AppUsageRepositoryImpl(androidContext()) }
     single<LimitsRepository> { LimitsRepositoryImpl(get()) }
+    single { SettingsRepository(androidContext()) }
+    single { FocusRepository(get()) }
 }
 
 val viewModelModule = module {
@@ -76,6 +83,21 @@ val onboardingModule = module {
     viewModel { OnboardingViewModel(get(), get(), androidContext().packageName) }
 }
 
+val focusModule = module {
+    viewModel { FocusViewModel(get(), get(), get()) }
+    viewModel { params ->
+        FocusActiveViewModel(
+            sessionId = params.get(),
+            durationMinutes = params.get(),
+            focusRepo = get()
+        )
+    }
+}
+
+val settingModule = module {
+    viewModel { SettingsViewModel(get()) }
+}
+
 val appModule =
     listOf(
         networkModule,
@@ -85,5 +107,7 @@ val appModule =
         storageModule,
         limitsModule,
         dashboardModule,
-        onboardingModule
+        onboardingModule,
+        focusModule,
+        settingModule
     )

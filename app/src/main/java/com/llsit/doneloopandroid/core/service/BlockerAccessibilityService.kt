@@ -2,7 +2,6 @@ package com.llsit.doneloopandroid.core.service
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
-import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Intent
@@ -11,10 +10,13 @@ import com.llsit.doneloopandroid.domain.model.AppLimit
 import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
 import com.llsit.doneloopandroid.domain.repository.LimitsRepository
 import com.llsit.doneloopandroid.features.block.BlockScreenActivity
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
-import kotlin.collections.find
-import kotlin.jvm.java
 
 class BlockerAccessibilityService : AccessibilityService() {
 

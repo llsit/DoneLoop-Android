@@ -13,4 +13,5 @@ interface AppUsageRepository {
     fun getPickupsToday(): Int
     fun getAppLabel(packageName: String): String
     fun getAppIcon(packageName: String): Drawable?
+    fun getAllInstalledApps(): List<AppUsageStat>
 }

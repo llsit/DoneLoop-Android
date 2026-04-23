@@ -37,7 +37,8 @@ data class AppLimitDetailKey(
 
 @Serializable
 data class FocusActiveKey(
-    val durationMinutes: Int              // active focus session
+    val durationMinutes: Int,
+    val sessionId: Int
 ) : NavKey
 
 @Serializable

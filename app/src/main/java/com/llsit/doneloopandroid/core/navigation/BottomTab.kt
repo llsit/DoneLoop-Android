@@ -1,7 +1,11 @@
 package com.llsit.doneloopandroid.core.navigation
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.automirrored.outlined.TrendingDown
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.TrackChanges
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation3.runtime.NavKey
 
@@ -13,6 +17,6 @@ enum class BottomTab(
     Dashboard("Today", Icons.Outlined.BarChart, DashboardKey),
     Limits("Limits", Icons.Outlined.Timer, LimitsKey),
     Focus("Focus", Icons.Outlined.TrackChanges, FocusKey),
-    Insights("Insights", Icons.Outlined.TrendingDown, InsightsKey),
+    Insights("Insights", Icons.AutoMirrored.Outlined.TrendingDown, InsightsKey),
     Settings("Settings", Icons.Outlined.Settings, SettingsKey)
 }

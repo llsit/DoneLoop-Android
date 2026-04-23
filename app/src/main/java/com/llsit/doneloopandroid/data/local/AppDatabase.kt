@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.llsit.doneloopandroid.data.local.dao.FocusSessionDao
 import com.llsit.doneloopandroid.data.local.dao.LimitsDao
 import com.llsit.doneloopandroid.data.local.entity.AppLimit
 import com.llsit.doneloopandroid.data.local.entity.FocusSession
@@ -15,6 +16,8 @@ import com.llsit.doneloopandroid.data.local.entity.FocusSession
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun limitsDao(): LimitsDao
+
+    abstract fun focusSessionDao(): FocusSessionDao
 
     companion object {
         @Volatile

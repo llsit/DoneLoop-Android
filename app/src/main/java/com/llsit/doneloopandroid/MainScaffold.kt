@@ -23,8 +23,11 @@ import com.llsit.doneloopandroid.core.navigation.InsightsKey
 import com.llsit.doneloopandroid.core.navigation.LimitsKey
 import com.llsit.doneloopandroid.core.navigation.SettingsKey
 import com.llsit.doneloopandroid.features.dashboard.DashboardScreen
+import com.llsit.doneloopandroid.features.focus.FocusScreen
+import com.llsit.doneloopandroid.features.focusactive.FocusActiveScreen
 import com.llsit.doneloopandroid.features.limits.AppPickerScreen
 import com.llsit.doneloopandroid.features.limits.LimitsScreen
+import com.llsit.doneloopandroid.features.setting.SettingsScreen
 import com.llsit.doneloopandroid.ui.theme.Cream
 
 @Composable
@@ -104,18 +107,19 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
 
             // ── Focus tab ─────────────────────────────────────────────────────
             entry<FocusKey> {
-//                FocusScreen(
-//                    onStartSession = { minutes ->
-//                        navigator.openFocusSession(minutes)
-//                    }
-//                )
+                FocusScreen(
+                    onStartSession = { minutes, sessionId ->
+                        navigator.openFocusSession(minutes, sessionId)
+                    }
+                )
             }
 
             entry<FocusActiveKey> { key ->
-//                FocusActiveScreen(
-//                    durationMinutes = key.durationMinutes,
-//                    onFinish = { navigator.goBack() }
-//                )
+                FocusActiveScreen(
+                    durationMinutes = key.durationMinutes,
+                    sessionId = key.sessionId,
+                    onFinish = { navigator.goBack() }
+                )
             }
 
             // ── Insights tab ──────────────────────────────────────────────────
@@ -131,7 +135,7 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
 
             // ── Settings tab ──────────────────────────────────────────────────
             entry<SettingsKey> {
-//                SettingsScreen()
+                SettingsScreen()
             }
         }
     )
