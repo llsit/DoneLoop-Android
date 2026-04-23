@@ -1,7 +1,6 @@
 package com.llsit.doneloopandroid.features.setting
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +54,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.llsit.doneloopandroid.core.toHoursMinutes
 import com.llsit.doneloopandroid.ui.theme.Amber
@@ -71,7 +71,6 @@ import com.llsit.doneloopandroid.ui.theme.TextPrimary
 import com.llsit.doneloopandroid.ui.theme.TextSecondary
 import com.llsit.doneloopandroid.ui.theme.TextTertiary
 import org.koin.androidx.compose.koinViewModel
-import androidx.core.net.toUri
 
 @Composable
 fun SettingsScreen(

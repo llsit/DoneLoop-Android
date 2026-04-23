@@ -23,7 +23,7 @@ val insightsModule = module {
     // Use cases
     factory { GetWeeklyInsightsUseCase(get(), get()) }
     factory { GetAppBreakdownUseCase(get()) }
-    factory { GetObservationsUseCase(get()) }
+    factory { GetObservationsUseCase() }
 
     // ViewModel
     viewModel {

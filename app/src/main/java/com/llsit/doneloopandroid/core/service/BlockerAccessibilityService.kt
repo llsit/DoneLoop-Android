@@ -88,7 +88,7 @@ class BlockerAccessibilityService : AccessibilityService() {
 
     // ── Block logic ───────────────────────────────────────────────────────────
 
-    private suspend fun checkAndBlock(packageName: String) {
+    private fun checkAndBlock(packageName: String) {
         // 1. Check snooze
         val snoozeExpiry = snoozeMap[packageName] ?: 0L
         if (System.currentTimeMillis() < snoozeExpiry) return

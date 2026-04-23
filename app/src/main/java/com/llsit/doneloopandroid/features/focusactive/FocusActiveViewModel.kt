@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 
 class FocusActiveViewModel(
     private val sessionId: Int,
-    private val durationMinutes: Int,
+    durationMinutes: Int,
     private val focusRepo: FocusRepository
 ) : ViewModel() {
 
