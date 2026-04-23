@@ -2,7 +2,7 @@ package com.llsit.doneloopandroid.features.setting
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.llsit.doneloopandroid.data.repository.SettingsRepository
+import com.llsit.doneloopandroid.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow

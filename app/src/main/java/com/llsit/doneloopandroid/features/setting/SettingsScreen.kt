@@ -16,12 +16,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.LocalFireDepartment
@@ -34,24 +32,15 @@ import androidx.compose.material.icons.outlined.Snooze
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.outlined.TrackChanges
 import androidx.compose.material.icons.outlined.WbSunny
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -64,7 +53,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -76,7 +64,6 @@ import com.llsit.doneloopandroid.ui.theme.Cream
 import com.llsit.doneloopandroid.ui.theme.CreamBorder
 import com.llsit.doneloopandroid.ui.theme.CreamCard
 import com.llsit.doneloopandroid.ui.theme.DarkSurface
-import com.llsit.doneloopandroid.ui.theme.ErrorRed
 import com.llsit.doneloopandroid.ui.theme.ErrorRedDark
 import com.llsit.doneloopandroid.ui.theme.ErrorRedFill
 import com.llsit.doneloopandroid.ui.theme.SuccessGreenFill
@@ -330,57 +317,6 @@ fun SettingsScreen(
     }
 }
 
-// ── ProfileCard ───────────────────────────────────────────────────────────────
-@Composable
-fun ProfileCard(isPro: Boolean, onUpgrade: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 14.dp)
-            .padding(bottom = 16.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(DarkSurface)
-            .padding(16.dp)
-    ) {
-        Column {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(Amber),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("M", fontSize = 18.sp, fontWeight = FontWeight.Medium, color = AmberDark)
-            }
-            Spacer(Modifier.height(10.dp))
-            Text("Max", fontSize = 16.sp, fontWeight = FontWeight.Medium, color = Cream)
-            Text(
-                if (isPro) "Pro plan" else "Free plan · 1 app limit active",
-                fontSize = 12.sp,
-                color = TextSecondary,
-                modifier = Modifier.padding(top = 2.dp)
-            )
-            if (!isPro) {
-                Spacer(Modifier.height(12.dp))
-                Button(
-                    onClick = onUpgrade,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(40.dp),
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Amber,
-                        contentColor = AmberDark
-                    )
-                ) {
-                    Text("Upgrade to Pro", fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                }
-            }
-        }
-    }
-}
-
-// ── Section label ─────────────────────────────────────────────────────────────
 @Composable
 fun SettingsSectionLabel(text: String) {
     Text(
@@ -392,7 +328,6 @@ fun SettingsSectionLabel(text: String) {
     )
 }
 
-// ── Group container ───────────────────────────────────────────────────────────
 @Composable
 fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
     Column(
@@ -406,7 +341,6 @@ fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
     )
 }
 
-// ── Row ───────────────────────────────────────────────────────────────────────
 @Composable
 fun SettingsRow(
     icon: ImageVector,
@@ -462,7 +396,6 @@ fun SettingsRow(
     }
 }
 
-// ── Divider ───────────────────────────────────────────────────────────────────
 @Composable
 fun SettingsDivider() {
     HorizontalDivider(
@@ -472,7 +405,6 @@ fun SettingsDivider() {
     )
 }
 
-// ── Value label ───────────────────────────────────────────────────────────────
 @Composable
 fun SettingsValue(text: String) {
     Row(
@@ -488,7 +420,6 @@ fun SettingsValue(text: String) {
     }
 }
 
-// ── Switch ────────────────────────────────────────────────────────────────────
 @Composable
 fun BrainrotSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     Switch(
@@ -504,7 +435,6 @@ fun BrainrotSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     )
 }
 
-// ── Pro badge ─────────────────────────────────────────────────────────────────
 @Composable
 fun ProBadge() {
     Surface(shape = RoundedCornerShape(6.dp), color = Amber) {
@@ -516,145 +446,4 @@ fun ProBadge() {
             color = AmberDark
         )
     }
-}
-
-// ── GoalPickerSheet ───────────────────────────────────────────────────────────
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun GoalPickerSheet(
-    currentMs: Long,
-    onConfirm: (Long) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var hours by remember { mutableFloatStateOf((currentMs / 3_600_000f).coerceIn(1f, 12f)) }
-
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Cream) {
-        Column(modifier = Modifier
-            .padding(horizontal = 24.dp)
-            .padding(bottom = 32.dp)) {
-            Text(
-                "Daily screen time goal",
-                fontSize = 16.sp, fontWeight = FontWeight.Medium, color = TextPrimary
-            )
-            Spacer(Modifier.height(24.dp))
-
-            Text(
-                "${hours.toInt()}h ${((hours % 1) * 60).toInt()}m",
-                fontSize = 40.sp,
-                fontWeight = FontWeight.Medium,
-                color = TextPrimary,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.height(8.dp))
-            Slider(
-                value = hours,
-                onValueChange = { hours = it },
-                valueRange = 1f..12f,
-                steps = 10,
-                colors = SliderDefaults.colors(
-                    thumbColor = DarkSurface,
-                    activeTrackColor = DarkSurface,
-                    inactiveTrackColor = CreamBorder
-                )
-            )
-            Spacer(Modifier.height(16.dp))
-            Button(
-                onClick = { onConfirm((hours * 3_600_000).toLong()) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = DarkSurface)
-            ) {
-                Text("Save goal", fontSize = 15.sp, color = Cream)
-            }
-        }
-    }
-}
-
-// ── SnoozeDurationSheet ───────────────────────────────────────────────────────
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun SnoozeDurationSheet(
-    current: Int,
-    onConfirm: (Int) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val options = listOf(5, 10, 15, 30)
-
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Cream) {
-        Column(modifier = Modifier
-            .padding(horizontal = 24.dp)
-            .padding(bottom = 40.dp)) {
-            Text(
-                "Snooze duration",
-                fontSize = 16.sp, fontWeight = FontWeight.Medium, color = TextPrimary
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                "How long blocked apps can be snoozed",
-                fontSize = 13.sp, color = TextSecondary
-            )
-            Spacer(Modifier.height(20.dp))
-            options.forEachIndexed { i, minutes ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (minutes == current) CreamCard else Color.Transparent)
-                        .clickable { onConfirm(minutes) }
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text("$minutes minutes", fontSize = 14.sp, color = TextPrimary)
-                    if (minutes == current) {
-                        Icon(
-                            Icons.Default.Check, contentDescription = null,
-                            tint = Amber, modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-                if (i < options.lastIndex) {
-                    HorizontalDivider(thickness = 0.5.dp, color = CreamBorder)
-                }
-            }
-        }
-    }
-}
-
-// ── ResetConfirmDialog ────────────────────────────────────────────────────────
-@Composable
-fun ResetConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = Cream,
-        title = {
-            Text("Reset all data?", fontWeight = FontWeight.Medium, color = TextPrimary)
-        },
-        text = {
-            Text(
-                "This will delete all your limits, focus sessions, and usage history. This cannot be undone.",
-                fontSize = 14.sp, color = TextSecondary, lineHeight = 21.sp
-            )
-        },
-        confirmButton = {
-            Button(
-                onClick = onConfirm,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = ErrorRed,
-                    contentColor = Cream
-                ),
-                shape = RoundedCornerShape(10.dp)
-            ) {
-                Text("Reset", fontSize = 14.sp)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextSecondary)
-            }
-        }
-    )
 }

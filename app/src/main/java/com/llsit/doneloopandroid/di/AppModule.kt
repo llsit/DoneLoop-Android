@@ -5,11 +5,13 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.llsit.doneloopandroid.data.local.AppDatabase
 import com.llsit.doneloopandroid.data.repository.AppUsageRepositoryImpl
-import com.llsit.doneloopandroid.data.repository.FocusRepository
+import com.llsit.doneloopandroid.data.repository.FocusRepositoryImpl
 import com.llsit.doneloopandroid.data.repository.LimitsRepositoryImpl
-import com.llsit.doneloopandroid.data.repository.SettingsRepository
+import com.llsit.doneloopandroid.data.repository.SettingsRepositoryImpl
 import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
+import com.llsit.doneloopandroid.domain.repository.FocusRepository
 import com.llsit.doneloopandroid.domain.repository.LimitsRepository
+import com.llsit.doneloopandroid.domain.repository.SettingsRepository
 import com.llsit.doneloopandroid.features.focus.FocusViewModel
 import com.llsit.doneloopandroid.features.focusactive.FocusActiveViewModel
 import com.llsit.doneloopandroid.features.limits.LimitsViewModel
@@ -67,8 +69,8 @@ val storageModule = module {
 val repositoryModule = module {
     single<AppUsageRepository> { AppUsageRepositoryImpl(androidContext()) }
     single<LimitsRepository> { LimitsRepositoryImpl(get()) }
-    single { SettingsRepository(androidContext()) }
-    single { FocusRepository(get()) }
+    single<SettingsRepository> { SettingsRepositoryImpl(get(), androidContext()) }
+    single<FocusRepository> { FocusRepositoryImpl(get()) }
 }
 
 val viewModelModule = module {

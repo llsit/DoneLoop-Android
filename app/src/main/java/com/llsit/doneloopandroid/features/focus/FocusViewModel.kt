@@ -2,9 +2,9 @@ package com.llsit.doneloopandroid.features.focus
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.llsit.doneloopandroid.data.repository.FocusRepository
 import com.llsit.doneloopandroid.domain.model.AppUsageStat
 import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
+import com.llsit.doneloopandroid.domain.repository.FocusRepository
 import com.llsit.doneloopandroid.domain.repository.LimitsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -8,6 +8,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Process
+import com.llsit.doneloopandroid.core.getStartOfDay
 import com.llsit.doneloopandroid.domain.model.AppUsageStat
 import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
 import com.llsit.doneloopandroid.features.dashboard.DayUsage
@@ -38,7 +39,7 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
 
     override fun getUsageYesterday(): List<AppUsageStat> {
         val endOfYesterday = getStartOfDay() - 1
-        val startOfYesterday = getStartOfDay(offsetDays = -1)
+        val startOfYesterday = getStartOfDayOffset(offsetDays = -1)
         return queryUsage(startOfYesterday, endOfYesterday)
     }
 
@@ -52,7 +53,7 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
         val dayLabels = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
         return (6 downTo 0).map { daysAgo ->
-            val dayStart = getStartOfDay(offsetDays = -daysAgo)
+            val dayStart = getStartOfDayOffset(offsetDays = -daysAgo)
             val dayEnd = dayStart + 24 * 60 * 60 * 1000L - 1
 
             val total = queryUsage(dayStart, dayEnd).sumOf { it.totalTimeMs }
@@ -151,7 +152,7 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
             .sortedBy { it.appName }
     }
 
-    private fun getStartOfDay(offsetDays: Int = 0): Long {
+    private fun getStartOfDayOffset(offsetDays: Int = 0): Long {
         return Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 0)
             set(Calendar.MINUTE, 0)

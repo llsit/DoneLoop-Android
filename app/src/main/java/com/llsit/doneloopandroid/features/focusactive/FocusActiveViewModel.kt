@@ -3,7 +3,7 @@ package com.llsit.doneloopandroid.features.focusactive
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.llsit.doneloopandroid.core.service.BlockerAccessibilityService
-import com.llsit.doneloopandroid.data.repository.FocusRepository
+import com.llsit.doneloopandroid.domain.repository.FocusRepository
 import com.llsit.doneloopandroid.features.focus.FocusActiveUiState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
