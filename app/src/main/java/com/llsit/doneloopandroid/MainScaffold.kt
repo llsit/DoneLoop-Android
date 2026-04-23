@@ -43,8 +43,6 @@ fun MainScaffold(navigator: AppNavigator) {
         }
     ) { padding ->
         Box(modifier = Modifier.padding(padding)) {
-            // Render ONLY the active tab's NavDisplay
-            // Each tab keeps its own back stack alive
             BottomTab.entries.forEach { tab ->
                 val isActive = navigator.currentTab == tab
                 AnimatedVisibility(
@@ -92,7 +90,7 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
             entry<AppPickerKey> {
                 AppPickerScreen(
                     onAppSelected = { packageName ->
-                        backStack.removeLastOrNull()          // pop picker
+                        backStack.removeLastOrNull()
                         navigator.openAppLimitDetail(packageName)
                     },
                     onBack = { navigator.goBack() }

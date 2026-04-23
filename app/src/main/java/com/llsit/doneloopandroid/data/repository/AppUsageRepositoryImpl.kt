@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
+import android.os.Build
 import android.os.Process
 import com.llsit.doneloopandroid.core.getStartOfDay
 import com.llsit.doneloopandroid.domain.model.AppUsageStat
@@ -26,7 +27,7 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
         val mode = appOps.checkOpNoThrow(
             AppOpsManager.OPSTR_GET_USAGE_STATS,
             Process.myUid(),
-            context.packageName
+            context.packageName,
         )
         return mode == AppOpsManager.MODE_ALLOWED
     }
@@ -54,12 +55,12 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
 
         return (6 downTo 0).map { daysAgo ->
             val dayStart = getStartOfDayOffset(offsetDays = -daysAgo)
-            val dayEnd = dayStart + 24 * 60 * 60 * 1000L - 1
+            val dayEnd = dayStart + (24 * 60 * 60 * 1000L) - 1
 
             val total = queryUsage(dayStart, dayEnd).sumOf { it.totalTimeMs }
 
             val cal = Calendar.getInstance().apply { timeInMillis = dayStart }
-            val dow = cal.get(Calendar.DAY_OF_WEEK) // Sun=1
+            val dow = cal[Calendar.DAY_OF_WEEK] // Sun=1
             val label = dayLabels[(dow + 5) % 7]   // convert to Mon=0 index
 
             DayUsage(
@@ -89,7 +90,9 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
 
     private fun queryUsage(start: Long, end: Long): List<AppUsageStat> {
         val stats = usageStatsManager.queryUsageStats(
-            UsageStatsManager.INTERVAL_DAILY, start, end
+            UsageStatsManager.INTERVAL_DAILY,
+            start,
+            end,
         ) ?: return emptyList()
 
         return stats
@@ -109,20 +112,30 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
 
     private fun isUserApp(packageName: String): Boolean {
         return try {
-            val info = packageManager.getApplicationInfo(packageName, 0)
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                packageManager.getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(0))
+            } else {
+                @Suppress("DEPRECATION")
+                packageManager.getApplicationInfo(packageName, 0)
+            }
             val isSystem = (info.flags and ApplicationInfo.FLAG_SYSTEM) != 0
             val isOwn = packageName == context.packageName
             !isSystem && !isOwn
-        } catch (e: PackageManager.NameNotFoundException) {
+        } catch (_: PackageManager.NameNotFoundException) {
             false
         }
     }
 
     override fun getAppLabel(packageName: String): String {
         return try {
-            val info = packageManager.getApplicationInfo(packageName, 0)
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                packageManager.getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(0))
+            } else {
+                @Suppress("DEPRECATION")
+                packageManager.getApplicationInfo(packageName, 0)
+            }
             packageManager.getApplicationLabel(info).toString()
-        } catch (e: PackageManager.NameNotFoundException) {
+        } catch (_: PackageManager.NameNotFoundException) {
             packageName.substringAfterLast(".")
         }
     }
@@ -130,14 +143,19 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
     override fun getAppIcon(packageName: String): Drawable? {
         return try {
             packageManager.getApplicationIcon(packageName)
-        } catch (e: PackageManager.NameNotFoundException) {
+        } catch (_: PackageManager.NameNotFoundException) {
             null
         }
     }
 
     override fun getAllInstalledApps(): List<AppUsageStat> {
-        return packageManager
-            .getInstalledApplications(PackageManager.GET_META_DATA)
+        val apps = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong()))
+        } else {
+            @Suppress("DEPRECATION")
+            packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
+        }
+        return apps
             .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 }
             .filter { it.packageName != context.packageName }
             .map { info ->
@@ -188,7 +206,7 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
         var count = 0
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
-            if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) count++
+            if (event.eventType == UsageEvents.Event.ACTIVITY_RESUMED) count++
         }
         return count
     }
@@ -203,17 +221,16 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
             when (event.eventType) {
-                UsageEvents.Event.MOVE_TO_FOREGROUND -> {
+                UsageEvents.Event.ACTIVITY_RESUMED -> {
                     lastFgTime = event.timeStamp
                     lastFgPackage = event.packageName
                 }
 
-                UsageEvents.Event.MOVE_TO_BACKGROUND -> {
-                    if (lastFgPackage == event.packageName && lastFgTime > 0) {
+                UsageEvents.Event.ACTIVITY_PAUSED -> {
+                    if (lastFgPackage == event.packageName && (lastFgTime > 0)) {
                         val duration = event.timeStamp - lastFgTime
                         val hour = Calendar.getInstance()
-                            .apply { timeInMillis = lastFgTime }
-                            .get(Calendar.HOUR_OF_DAY)
+                            .apply { timeInMillis = lastFgTime }[Calendar.HOUR_OF_DAY]
                         hourMap[hour] = (hourMap[hour] ?: 0L) + duration
                         lastFgTime = 0L
                     }

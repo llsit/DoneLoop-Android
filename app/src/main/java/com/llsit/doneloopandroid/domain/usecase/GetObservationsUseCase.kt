@@ -5,12 +5,9 @@ import com.llsit.doneloopandroid.domain.model.AppBreakdownItem
 import com.llsit.doneloopandroid.domain.model.InsightObservation
 import com.llsit.doneloopandroid.domain.model.ObservationType
 import com.llsit.doneloopandroid.domain.model.WeeklyInsights
-import com.llsit.doneloopandroid.domain.repository.InsightsRepository
 
-class GetObservationsUseCase(
-    private val insightsRepository: InsightsRepository
-) {
-    suspend operator fun invoke(
+class GetObservationsUseCase {
+    operator fun invoke(
         insights: WeeklyInsights,
         hourlyDist: Map<Int, Long>,
         appBreakdown: List<AppBreakdownItem>

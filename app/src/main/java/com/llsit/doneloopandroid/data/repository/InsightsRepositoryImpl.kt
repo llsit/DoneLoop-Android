@@ -96,7 +96,7 @@ class InsightsRepositoryImpl(
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 
-    private suspend fun queryDayTotal(start: Long, end: Long): Long =
+    private fun queryDayTotal(start: Long, end: Long): Long =
         usageRepo.getUsageForRange(start, end).sumOf { it.totalTimeMs }
 
     private fun getDaysForPeriod(

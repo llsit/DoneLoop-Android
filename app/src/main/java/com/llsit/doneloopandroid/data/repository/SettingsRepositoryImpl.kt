@@ -42,7 +42,7 @@ class SettingsRepositoryImpl(
         context.packageManager
             .getPackageInfo(context.packageName, 0)
             .versionName ?: "1.0.0"
-    } catch (e: Exception) {
+    } catch (_: Exception) {
         "1.0.0"
     }
 }

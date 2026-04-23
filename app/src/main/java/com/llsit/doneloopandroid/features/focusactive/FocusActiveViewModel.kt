@@ -72,8 +72,8 @@ class FocusActiveViewModel(
     }
 
     private fun deactivateFocusMode() {
-        BlockerAccessibilityService.Companion.focusModeActive = false
-        BlockerAccessibilityService.Companion.focusBlockList = emptySet()
+        BlockerAccessibilityService.focusModeActive = false
+        BlockerAccessibilityService.focusBlockList = emptySet()
     }
 
     override fun onCleared() {

@@ -290,7 +290,7 @@ fun BlockedAppChip(packageName: String) {
         try {
             val info = context.packageManager.getApplicationInfo(packageName, 0)
             context.packageManager.getApplicationLabel(info).toString()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             packageName
         }
     }
