@@ -28,4 +28,7 @@ interface FocusSessionDao {
 
     @Query("SELECT * FROM focus_sessions ORDER BY startedAt DESC LIMIT 20")
     fun observeRecentSessions(): Flow<List<FocusSession>>
+
+    @Query("SELECT * FROM focus_sessions WHERE startedAt >= :start AND startedAt <= :end")
+    suspend fun getSessionsForPeriod(start: Long, end: Long): List<FocusSession>
 }

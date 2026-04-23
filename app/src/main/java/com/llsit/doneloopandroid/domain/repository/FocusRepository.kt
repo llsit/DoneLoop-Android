@@ -9,4 +9,5 @@ interface FocusRepository {
     suspend fun abortSession(id: Int)
     suspend fun getSessionsToday(): List<FocusSession>
     fun observeRecentSessions(): Flow<List<FocusSession>>
+    suspend fun getSessionsForPeriod(start: Long, end: Long): List<FocusSession>
 }

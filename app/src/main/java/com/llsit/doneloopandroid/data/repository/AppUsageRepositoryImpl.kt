@@ -161,4 +161,65 @@ class AppUsageRepositoryImpl(private val context: Context) : AppUsageRepository 
             add(Calendar.DAY_OF_YEAR, offsetDays)
         }.timeInMillis
     }
+
+    override fun getUsageForRange(start: Long, end: Long): List<AppUsageStat> {
+        val stats = usageStatsManager.queryUsageStats(
+            UsageStatsManager.INTERVAL_DAILY, start, end
+        ) ?: return emptyList()
+
+        return stats
+            .filter { it.totalTimeInForeground > 1000 }
+            .filter { isUserApp(it.packageName) }
+            .map { stat ->
+                AppUsageStat(
+                    packageName = stat.packageName,
+                    appName = getAppLabel(stat.packageName),
+                    icon = getAppIcon(stat.packageName),
+                    totalTimeMs = stat.totalTimeInForeground,
+                    lastUsed = stat.lastTimeUsed
+                )
+            }
+            .sortedByDescending { it.totalTimeMs }
+    }
+
+    override fun getPickupsForPeriod(start: Long, end: Long): Int {
+        val events = usageStatsManager.queryEvents(start, end)
+        val event = UsageEvents.Event()
+        var count = 0
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) count++
+        }
+        return count
+    }
+
+    override fun getHourlyUsage(start: Long, end: Long): Map<Int, Long> {
+        val events = usageStatsManager.queryEvents(start, end)
+        val event = UsageEvents.Event()
+        val hourMap = mutableMapOf<Int, Long>()
+        var lastFgTime = 0L
+        var lastFgPackage = ""
+
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            when (event.eventType) {
+                UsageEvents.Event.MOVE_TO_FOREGROUND -> {
+                    lastFgTime = event.timeStamp
+                    lastFgPackage = event.packageName
+                }
+
+                UsageEvents.Event.MOVE_TO_BACKGROUND -> {
+                    if (lastFgPackage == event.packageName && lastFgTime > 0) {
+                        val duration = event.timeStamp - lastFgTime
+                        val hour = Calendar.getInstance()
+                            .apply { timeInMillis = lastFgTime }
+                            .get(Calendar.HOUR_OF_DAY)
+                        hourMap[hour] = (hourMap[hour] ?: 0L) + duration
+                        lastFgTime = 0L
+                    }
+                }
+            }
+        }
+        return hourMap
+    }
 }

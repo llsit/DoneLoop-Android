@@ -14,4 +14,7 @@ interface AppUsageRepository {
     fun getAppLabel(packageName: String): String
     fun getAppIcon(packageName: String): Drawable?
     fun getAllInstalledApps(): List<AppUsageStat>
+    fun getUsageForRange(start: Long, end: Long): List<AppUsageStat>
+    fun getPickupsForPeriod(start: Long, end: Long): Int
+    fun getHourlyUsage(start: Long, end: Long): Map<Int, Long>
 }

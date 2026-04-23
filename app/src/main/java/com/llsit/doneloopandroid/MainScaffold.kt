@@ -25,6 +25,7 @@ import com.llsit.doneloopandroid.core.navigation.SettingsKey
 import com.llsit.doneloopandroid.features.dashboard.DashboardScreen
 import com.llsit.doneloopandroid.features.focus.FocusScreen
 import com.llsit.doneloopandroid.features.focusactive.FocusActiveScreen
+import com.llsit.doneloopandroid.features.insights.InsightsScreen
 import com.llsit.doneloopandroid.features.limits.AppPickerScreen
 import com.llsit.doneloopandroid.features.limits.LimitsScreen
 import com.llsit.doneloopandroid.features.setting.SettingsScreen
@@ -124,9 +125,9 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
 
             // ── Insights tab ──────────────────────────────────────────────────
             entry<InsightsKey> {
-//                InsightsScreen(
-//                    onSeeDetail = { navigator.openInsightsDetail() }
-//                )
+                InsightsScreen(
+                    onSeeDetail = { navigator.openInsightsDetail() }
+                )
             }
 
             entry<InsightsDetailKey> {

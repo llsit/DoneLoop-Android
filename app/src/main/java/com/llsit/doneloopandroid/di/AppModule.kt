@@ -55,6 +55,7 @@ val databaseModule = module {
 
     // DAOs
     single { get<AppDatabase>().limitsDao() }
+    single { get<AppDatabase>().focusSessionDao() }
 }
 
 val storageModule = module {
@@ -68,7 +69,7 @@ val storageModule = module {
 
 val repositoryModule = module {
     single<AppUsageRepository> { AppUsageRepositoryImpl(androidContext()) }
-    single<LimitsRepository> { LimitsRepositoryImpl(get()) }
+    single<LimitsRepository> { LimitsRepositoryImpl(get(), get()) }
     single<SettingsRepository> { SettingsRepositoryImpl(get(), androidContext()) }
     single<FocusRepository> { FocusRepositoryImpl(get()) }
 }
@@ -111,5 +112,6 @@ val appModule =
         dashboardModule,
         onboardingModule,
         focusModule,
-        settingModule
+        settingModule,
+        insightsModule
     )

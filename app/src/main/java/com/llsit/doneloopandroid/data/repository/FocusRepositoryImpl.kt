@@ -26,4 +26,7 @@ class FocusRepositoryImpl(private val dao: FocusSessionDao) : FocusRepository {
 
     override fun observeRecentSessions(): Flow<List<FocusSession>> =
         dao.observeRecentSessions()
+
+    override suspend fun getSessionsForPeriod(start: Long, end: Long): List<FocusSession> =
+        dao.getSessionsForPeriod(start, end)
 }

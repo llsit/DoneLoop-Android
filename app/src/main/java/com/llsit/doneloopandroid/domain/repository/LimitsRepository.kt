@@ -1,6 +1,7 @@
 package com.llsit.doneloopandroid.domain.repository
 
 import com.llsit.doneloopandroid.domain.model.AppLimit
+import com.llsit.doneloopandroid.domain.model.LimitsHitResult
 import kotlinx.coroutines.flow.Flow
 
 interface LimitsRepository {
@@ -13,4 +14,5 @@ interface LimitsRepository {
     suspend fun removeLimit(packageName: String)
     suspend fun isLimitExceeded(packageName: String, usedMs: Long): Boolean
     suspend fun getRemainingMs(packageName: String, usedMs: Long): Long?
+    suspend fun getLimitsHitCount(start: Long, end: Long): LimitsHitResult
 }

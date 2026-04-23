@@ -71,6 +71,7 @@ import com.llsit.doneloopandroid.ui.theme.TextPrimary
 import com.llsit.doneloopandroid.ui.theme.TextSecondary
 import com.llsit.doneloopandroid.ui.theme.TextTertiary
 import org.koin.androidx.compose.koinViewModel
+import androidx.core.net.toUri
 
 @Composable
 fun SettingsScreen(
@@ -235,7 +236,7 @@ fun SettingsScreen(
                     context.startActivity(
                         Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("market://details?id=${context.packageName}")
+                            "market://details?id=${context.packageName}".toUri()
                         )
                     )
                 }
@@ -249,7 +250,7 @@ fun SettingsScreen(
                     context.startActivity(
                         Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("https://yourapp.com/privacy")
+                            "https://yourapp.com/privacy".toUri()
                         )
                     )
                 }
@@ -263,7 +264,7 @@ fun SettingsScreen(
                     context.startActivity(
                         Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("https://yourapp.com/terms")
+                            "https://yourapp.com/terms".toUri()
                         )
                     )
                 }
