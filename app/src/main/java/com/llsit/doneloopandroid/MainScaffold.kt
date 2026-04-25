@@ -22,6 +22,7 @@ import com.llsit.doneloopandroid.core.navigation.InsightsDetailKey
 import com.llsit.doneloopandroid.core.navigation.InsightsKey
 import com.llsit.doneloopandroid.core.navigation.LimitsKey
 import com.llsit.doneloopandroid.core.navigation.SettingsKey
+import com.llsit.doneloopandroid.features.applimit.AppLimitDetailScreen
 import com.llsit.doneloopandroid.features.dashboard.DashboardScreen
 import com.llsit.doneloopandroid.features.focus.FocusScreen
 import com.llsit.doneloopandroid.features.focusactive.FocusActiveScreen
@@ -98,10 +99,10 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
             }
 
             entry<AppLimitDetailKey> { key ->
-//                AppLimitDetailScreen(
-//                    packageName = key.packageName,
-//                    onBack = { navigator.goBack() }
-//                )
+                AppLimitDetailScreen(
+                    packageName = key.packageName,
+                    onBack      = { navigator.goBack() }
+                )
             }
 
             // ── Focus tab ─────────────────────────────────────────────────────
