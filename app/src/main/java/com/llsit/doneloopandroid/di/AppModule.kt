@@ -115,5 +115,6 @@ val appModule =
         settingModule,
         insightsModule,
         permissionsModule,
-        appLimitDetailModule
+        appLimitDetailModule,
+        insightsDetailModule
     )

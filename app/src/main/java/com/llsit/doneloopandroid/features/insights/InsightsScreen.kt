@@ -1,8 +1,10 @@
 package com.llsit.doneloopandroid.features.insights
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -98,7 +101,23 @@ fun InsightsScreen(
 
             // App breakdown
             if (uiState.appBreakdown.isNotEmpty()) {
-                SectionLabel("Top apps this ${uiState.selectedPeriod.label}")
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(end = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    SectionLabel("Top apps this ${uiState.selectedPeriod.label}")
+                    TextButton(onClick = onSeeDetail) {
+                        Text(
+                            "See all",
+                            color = Amber,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
                 AppBreakdownList(apps = uiState.appBreakdown)
             }
 

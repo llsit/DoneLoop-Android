@@ -27,6 +27,7 @@ import com.llsit.doneloopandroid.features.dashboard.DashboardScreen
 import com.llsit.doneloopandroid.features.focus.FocusScreen
 import com.llsit.doneloopandroid.features.focusactive.FocusActiveScreen
 import com.llsit.doneloopandroid.features.insights.InsightsScreen
+import com.llsit.doneloopandroid.features.insightsdetail.InsightsDetailScreen
 import com.llsit.doneloopandroid.features.limits.AppPickerScreen
 import com.llsit.doneloopandroid.features.limits.LimitsScreen
 import com.llsit.doneloopandroid.features.setting.SettingsScreen
@@ -101,7 +102,7 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
             entry<AppLimitDetailKey> { key ->
                 AppLimitDetailScreen(
                     packageName = key.packageName,
-                    onBack      = { navigator.goBack() }
+                    onBack = { navigator.goBack() }
                 )
             }
 
@@ -130,7 +131,9 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
             }
 
             entry<InsightsDetailKey> {
-//                InsightsDetailScreen(onBack = { navigator.goBack() })
+                InsightsDetailScreen(
+                    onBack = { navigator.goBack() }
+                )
             }
 
             // ── Settings tab ──────────────────────────────────────────────────
