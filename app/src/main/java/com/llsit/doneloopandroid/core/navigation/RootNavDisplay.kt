@@ -5,6 +5,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.llsit.doneloopandroid.MainScaffold
 import com.llsit.doneloopandroid.features.onboarding.OnboardingScreen
+import com.llsit.doneloopandroid.features.permission.PermissionsScreen
 
 @Composable
 fun RootNavDisplay(navigator: AppNavigator) {
@@ -16,14 +17,15 @@ fun RootNavDisplay(navigator: AppNavigator) {
             // ── Onboarding flow ───────────────────────────────────────────────
             entry<OnboardingKey> {
                 OnboardingScreen(
-                    onComplete = { navigator.completeOnboarding() }
+                    onComplete = { navigator.rootBackStack.add(PermissionsKey) }
                 )
             }
 
             entry<PermissionsKey> {
-//                PermissionsScreen(
-//                    onComplete = { navigator.completeOnboarding() }
-//                )
+                PermissionsScreen(
+                    onComplete = { navigator.completeOnboarding() },
+                    onBack = { navigator.rootBackStack.removeLastOrNull() }
+                )
             }
 
             // ── Main scaffold (tabs) ──────────────────────────────────────────

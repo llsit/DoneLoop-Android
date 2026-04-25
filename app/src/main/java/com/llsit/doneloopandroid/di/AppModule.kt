@@ -113,5 +113,6 @@ val appModule =
         onboardingModule,
         focusModule,
         settingModule,
-        insightsModule
+        insightsModule,
+        permissionsModule
     )
