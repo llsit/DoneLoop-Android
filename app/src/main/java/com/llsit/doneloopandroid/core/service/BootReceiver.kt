@@ -14,7 +14,7 @@ class BootReceiver : BroadcastReceiver() {
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
             "limit_check",
             ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<LimitCheckWorker>(15, TimeUnit.MINUTES).build()
+            PeriodicWorkRequestBuilder<LimitCheckWorker>(15, TimeUnit.MINUTES).build(),
         )
     }
 }

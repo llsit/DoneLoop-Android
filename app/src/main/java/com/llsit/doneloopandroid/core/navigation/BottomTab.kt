@@ -12,11 +12,11 @@ import androidx.navigation3.runtime.NavKey
 enum class BottomTab(
     val label: String,
     val icon: ImageVector,
-    val rootKey: NavKey
+    val rootKey: NavKey,
 ) {
     Dashboard("Today", Icons.Outlined.BarChart, DashboardKey),
     Limits("Limits", Icons.Outlined.Timer, LimitsKey),
     Focus("Focus", Icons.Outlined.TrackChanges, FocusKey),
     Insights("Insights", Icons.AutoMirrored.Outlined.TrendingDown, InsightsKey),
-    Settings("Settings", Icons.Outlined.Settings, SettingsKey)
+    Settings("Settings", Icons.Outlined.Settings, SettingsKey),
 }

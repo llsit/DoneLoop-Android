@@ -3,6 +3,8 @@ package com.llsit.doneloopandroid.core.util
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.llsit.doneloopandroid.R
@@ -77,7 +79,17 @@ class NotificationHelper(private val context: Context) {
     }
 
     private fun getAppLabel(packageName: String): String = try {
-        val info = context.packageManager.getApplicationInfo(packageName, 0)
+        val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.packageManager.getApplicationInfo(
+                packageName,
+                PackageManager.ApplicationInfoFlags.of(0)
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            context.packageManager.getApplicationInfo(packageName, 0)
+        }
         context.packageManager.getApplicationLabel(info).toString()
-    } catch (e: Exception) { packageName }
+    } catch (_: Exception) {
+        packageName
+    }
 }

@@ -3,11 +3,12 @@ package com.llsit.doneloopandroid.core.service
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import androidx.core.content.edit
 
 class SnoozeBroadcastReceiver : BroadcastReceiver() {
 
     companion object {
-        const val ACTION_SNOOZE = "com.yourapp.ACTION_SNOOZE"
+        const val ACTION_SNOOZE = "com.llsit.doneloopandroid.ACTION_SNOOZE"
         const val EXTRA_PACKAGE = "package_name"
         const val EXTRA_MINUTES = "snooze_minutes"
     }
@@ -21,9 +22,8 @@ class SnoozeBroadcastReceiver : BroadcastReceiver() {
 
         // Write snooze expiry to SharedPreferences
         // The service reads this on next event
-        context.getSharedPreferences("snooze_prefs", Context.MODE_PRIVATE)
-            .edit()
-            .putLong(packageName, System.currentTimeMillis() + durationMs)
-            .apply()
+        context.getSharedPreferences("snooze_prefs", Context.MODE_PRIVATE).edit {
+            putLong(packageName, System.currentTimeMillis() + durationMs)
+        }
     }
 }

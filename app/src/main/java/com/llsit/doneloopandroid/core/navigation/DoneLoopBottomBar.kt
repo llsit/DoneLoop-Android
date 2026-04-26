@@ -47,8 +47,8 @@ fun DoneLoopBottomBar(
                     selectedTextColor = Amber,
                     unselectedIconColor = TextSecondary,
                     unselectedTextColor = TextSecondary,
-                    indicatorColor = CreamCard
-                )
+                    indicatorColor = CreamCard,
+                ),
             )
         }
     }
@@ -60,6 +60,6 @@ fun Modifier.drawTopBorder(): Modifier = this.drawBehind {
         color = androidx.compose.ui.graphics.Color(0xFFD3D1C7),
         start = androidx.compose.ui.geometry.Offset(0f, 0f),
         end = androidx.compose.ui.geometry.Offset(size.width, 0f),
-        strokeWidth = 0.5.dp.toPx()
+        strokeWidth = 0.5.dp.toPx(),
     )
 }

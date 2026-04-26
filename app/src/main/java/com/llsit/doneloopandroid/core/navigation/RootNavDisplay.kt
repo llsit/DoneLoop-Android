@@ -17,14 +17,14 @@ fun RootNavDisplay(navigator: AppNavigator) {
             // ── Onboarding flow ───────────────────────────────────────────────
             entry<OnboardingKey> {
                 OnboardingScreen(
-                    onComplete = { navigator.rootBackStack.add(PermissionsKey) }
+                    onComplete = { navigator.rootBackStack.add(PermissionsKey) },
                 )
             }
 
             entry<PermissionsKey> {
                 PermissionsScreen(
                     onComplete = { navigator.completeOnboarding() },
-                    onBack = { navigator.rootBackStack.removeLastOrNull() }
+                    onBack = { navigator.rootBackStack.removeLastOrNull() },
                 )
             }
 
@@ -32,6 +32,6 @@ fun RootNavDisplay(navigator: AppNavigator) {
             entry<DashboardKey> {
                 MainScaffold(navigator = navigator)
             }
-        }
+        },
     )
 }
