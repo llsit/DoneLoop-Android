@@ -47,7 +47,7 @@ fun WeeklyMiniChart(
                 .fillMaxWidth()
                 .height(56.dp),
             verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             data.forEach { day ->
                 val fraction = if (maxMs > 0)
@@ -56,7 +56,7 @@ fun WeeklyMiniChart(
 
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 ) {
                     Box(
                         modifier = Modifier
@@ -68,14 +68,14 @@ fun WeeklyMiniChart(
                                     day.isToday -> Amber
                                     isOver -> ErrorRed
                                     else -> CreamBorder
-                                }
-                            )
+                                },
+                            ),
                     )
                     Spacer(Modifier.height(3.dp))
                     Text(
                         day.label.take(1),
                         fontSize = 9.sp,
-                        color = if (day.isToday) AmberMid else TextSecondary
+                        color = if (day.isToday) AmberMid else TextSecondary,
                     )
                 }
             }

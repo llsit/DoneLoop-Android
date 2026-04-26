@@ -50,13 +50,13 @@ fun AppHeroSection(detail: AppLimitDetail) {
             detail.appName,
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
-            color = TextPrimary
+            color = TextPrimary,
         )
         Text(
             detail.packageName,
             fontSize = 11.sp,
             color = TextSecondary,
-            modifier = Modifier.padding(top = 3.dp)
+            modifier = Modifier.padding(top = 3.dp),
         )
     }
 }

@@ -68,7 +68,8 @@ fun UsageRingCard(detail: AppLimitDetail) {
                     sweepAngle = (animatedProgress * 360f).coerceAtMost(360f),
                     useCenter = false,
                     style = Stroke(stroke, cap = StrokeCap.Round),
-                    topLeft = topLeft, size = arcSize
+                    topLeft = topLeft,
+                    size = arcSize,
                 )
             }
 

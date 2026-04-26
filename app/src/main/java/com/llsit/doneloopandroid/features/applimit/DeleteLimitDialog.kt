@@ -28,7 +28,7 @@ fun DeleteLimitDialog(
             Text(
                 "Remove limit for $appName?",
                 fontWeight = FontWeight.Medium,
-                color = TextPrimary
+                color = TextPrimary,
             )
         },
         text = {
@@ -36,7 +36,7 @@ fun DeleteLimitDialog(
                 "This will permanently delete the limit. You can always set a new one from the Limits screen.",
                 fontSize = 14.sp,
                 color = TextSecondary,
-                lineHeight = 21.sp
+                lineHeight = 21.sp,
             )
         },
         confirmButton = {
@@ -44,9 +44,9 @@ fun DeleteLimitDialog(
                 onClick = onConfirm,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = ErrorRed,
-                    contentColor = Cream
+                    contentColor = Cream,
                 ),
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(10.dp),
             ) {
                 Text("Remove", fontSize = 14.sp)
             }
@@ -55,6 +55,6 @@ fun DeleteLimitDialog(
             TextButton(onClick = onDismiss) {
                 Text("Cancel", color = TextSecondary)
             }
-        }
+        },
     )
 }

@@ -46,7 +46,7 @@ fun LimitSettingsGroup(
             trailingContent = {
                 SettingsValue(detail.dailyLimitMs.toHoursMinutes())
             },
-            onClick = onEditLimit
+            onClick = onEditLimit,
         )
         SettingsDivider()
 
@@ -59,9 +59,9 @@ fun LimitSettingsGroup(
             trailingContent = {
                 BrainrotSwitch(
                     checked = detail.isBlockedInFocus,
-                    onCheckedChange = onToggleFocusBlock
+                    onCheckedChange = onToggleFocusBlock,
                 )
-            }
+            },
         )
         SettingsDivider()
 
@@ -74,9 +74,9 @@ fun LimitSettingsGroup(
             trailingContent = {
                 BrainrotSwitch(
                     checked = detail.isEnabled,
-                    onCheckedChange = onToggleEnabled
+                    onCheckedChange = onToggleEnabled,
                 )
-            }
+            },
         )
     }
 }

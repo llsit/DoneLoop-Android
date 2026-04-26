@@ -6,7 +6,7 @@ data class AppLimitDetailUiState(
     val detail: AppLimitDetail? = null,
     val isLoading: Boolean = true,
     val isSaving: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
 )
 
 sealed interface AppLimitDetailEvent {

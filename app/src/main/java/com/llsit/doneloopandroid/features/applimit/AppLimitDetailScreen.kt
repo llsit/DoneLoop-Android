@@ -62,8 +62,8 @@ fun AppLimitDetailScreen(
     packageName: String,
     onBack: () -> Unit,
     viewModel: AppLimitDetailViewModel = koinViewModel(
-        parameters = { parametersOf(packageName) }
-    )
+        parameters = { parametersOf(packageName) },
+    ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -92,13 +92,13 @@ fun AppLimitDetailScreen(
                             .padding(start = 8.dp)
                             .size(32.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(CreamCard)
+                            .background(CreamCard),
                     ) {
                         Icon(
                             Icons.AutoMirrored.Default.ArrowBack,
                             contentDescription = "Back",
                             tint = TextPrimary,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(16.dp),
                         )
                     }
                 },
@@ -108,10 +108,10 @@ fun AppLimitDetailScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Cream
-                )
+                    containerColor = Cream,
+                ),
             )
-        }
+        },
     ) { padding ->
 
         if (uiState.isLoading) {
@@ -128,7 +128,7 @@ fun AppLimitDetailScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(bottom = 32.dp)
+                .padding(bottom = 32.dp),
         ) {
 
             // ── Hero ──────────────────────────────────────────────────────────
@@ -142,18 +142,18 @@ fun AppLimitDetailScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 18.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 DetailStatCard(
                     modifier = Modifier.weight(1f),
                     label = "Weekly avg",
-                    value = detail.weeklyAvgMs.toHoursMinutes() + "/day"
+                    value = detail.weeklyAvgMs.toHoursMinutes() + "/day",
                 )
                 DetailStatCard(
                     modifier = Modifier.weight(1f),
                     label = "Limits hit",
                     value = "${detail.limitsHitThisWeek} this week",
-                    valueColor = if (detail.limitsHitThisWeek > 2) ErrorRedDark else TextPrimary
+                    valueColor = if (detail.limitsHitThisWeek > 2) ErrorRedDark else TextPrimary,
                 )
             }
 
@@ -163,13 +163,13 @@ fun AppLimitDetailScreen(
             WeeklyMiniChart(
                 data = detail.weeklyBreakdown,
                 limitMs = detail.dailyLimitMs,
-                modifier = Modifier.padding(horizontal = 18.dp)
+                modifier = Modifier.padding(horizontal = 18.dp),
             )
 
             HorizontalDivider(
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
                 thickness = 0.5.dp,
-                color = CreamBorder
+                color = CreamBorder,
             )
 
             // ── Daily limit settings ──────────────────────────────────────────
@@ -178,7 +178,7 @@ fun AppLimitDetailScreen(
                 detail = detail,
                 onEditLimit = { showLimitPicker = true },
                 onToggleEnabled = { viewModel.toggleEnabled(it) },
-                onToggleFocusBlock = { viewModel.toggleBlockInFocus(it) }
+                onToggleFocusBlock = { viewModel.toggleBlockInFocus(it) },
             )
 
             // ── Snooze settings ───────────────────────────────────────────────
@@ -186,7 +186,7 @@ fun AppLimitDetailScreen(
             SnoozeSettingsGroup(
                 detail = detail,
                 onToggleSnooze = { viewModel.toggleAllowSnooze(it) },
-                onEditSnoozeDuration = { showSnoozePicker = true }
+                onEditSnoozeDuration = { showSnoozePicker = true },
             )
 
             Spacer(Modifier.height(8.dp))
@@ -201,8 +201,8 @@ fun AppLimitDetailScreen(
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = ErrorRedFill,
-                    contentColor = ErrorRedDark
-                )
+                    contentColor = ErrorRedDark,
+                ),
             ) {
                 Text("Remove limit", fontSize = 13.sp, fontWeight = FontWeight.Medium)
             }

@@ -42,9 +42,9 @@ fun SnoozeSettingsGroup(
             trailingContent = {
                 BrainrotSwitch(
                     checked         = detail.allowSnooze,
-                    onCheckedChange = onToggleSnooze
+                    onCheckedChange = onToggleSnooze,
                 )
-            }
+            },
         )
         SettingsDivider()
         SettingsRow(
@@ -55,7 +55,7 @@ fun SnoozeSettingsGroup(
             trailingContent = {
                 SettingsValue("${detail.snoozeDurationMinutes} min")
             },
-            onClick  = onEditSnoozeDuration
+            onClick  = onEditSnoozeDuration,
         )
     }
 }
