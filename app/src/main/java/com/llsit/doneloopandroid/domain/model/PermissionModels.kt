@@ -13,12 +13,12 @@ enum class PermissionStatus {
 
 data class AppPermission(
     val type: PermissionType,
-    val status: PermissionStatus
+    val status: PermissionStatus,
 )
 
 data class PermissionsState(
     val usageAccess: PermissionStatus,
-    val accessibilityService: PermissionStatus
+    val accessibilityService: PermissionStatus,
 ) {
     val allGranted: Boolean
         get() = usageAccess == PermissionStatus.GRANTED &&

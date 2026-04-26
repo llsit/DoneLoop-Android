@@ -2,9 +2,10 @@ package com.llsit.doneloopandroid.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.llsit.doneloopandroid.domain.model.AppLimit
 
 @Entity(tableName = "app_limits")
-data class AppLimit(
+data class AppLimitEntity(
     @PrimaryKey val packageName: String,
     val dailyLimitMs: Long,
     val isBlockedInFocus: Boolean = true,
@@ -13,7 +14,7 @@ data class AppLimit(
     val updatedAt: Long = System.currentTimeMillis()
 )
 
-fun AppLimit.toDomain(): AppLimit {
+fun AppLimitEntity.toDomain(): AppLimit {
     return AppLimit(
         packageName = packageName,
         dailyLimitMs = dailyLimitMs,
@@ -23,8 +24,8 @@ fun AppLimit.toDomain(): AppLimit {
     )
 }
 
-fun AppLimit.toEntity(): AppLimit {
-    return AppLimit(
+fun AppLimit.toEntity(): AppLimitEntity {
+    return AppLimitEntity(
         packageName = packageName,
         dailyLimitMs = dailyLimitMs,
         isEnabled = isEnabled,

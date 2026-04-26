@@ -6,7 +6,7 @@ import com.llsit.doneloopandroid.domain.model.InsightsPeriod
 interface InsightsDetailRepository {
     suspend fun getInsightsDetail(
         period: InsightsPeriod,
-        goalMs: Long
+        goalMs: Long,
     ): InsightsDetail
 
     suspend fun getCurrentStreak(goalMs: Long): Int

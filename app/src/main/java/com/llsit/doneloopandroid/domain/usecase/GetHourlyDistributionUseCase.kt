@@ -18,7 +18,7 @@ class GetHourlyDistributionUseCase(
                 hour = hour,
                 totalMs = ms,
                 isPeak = ms >= maxMs * 0.75f,
-                isNight = hour in 0..5
+                isNight = hour in 0..5,
             )
         }
     }

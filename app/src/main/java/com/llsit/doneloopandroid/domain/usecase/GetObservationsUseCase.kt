@@ -10,7 +10,7 @@ class GetObservationsUseCase {
     operator fun invoke(
         insights: WeeklyInsights,
         hourlyDist: Map<Int, Long>,
-        appBreakdown: List<AppBreakdownItem>
+        appBreakdown: List<AppBreakdownItem>,
     ): List<InsightObservation> {
         val observations = mutableListOf<InsightObservation>()
 

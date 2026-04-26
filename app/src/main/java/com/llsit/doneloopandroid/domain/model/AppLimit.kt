@@ -5,5 +5,5 @@ data class AppLimit(
     val dailyLimitMs: Long,
     val isEnabled: Boolean = true,
     val isBlockedInFocus: Boolean = true,
-    val updatedAt: Long = System.currentTimeMillis()
+    val updatedAt: Long = System.currentTimeMillis(),
 )

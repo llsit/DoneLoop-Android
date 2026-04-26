@@ -17,7 +17,7 @@ data class WeeklyInsights(
     val totalFocusMs: Long,
     val limitsHitCount: Int,
     val limitsHitAppCount: Int,
-    val dailyBreakdown: List<DayUsage>
+    val dailyBreakdown: List<DayUsage>,
 )
 
 data class AppBreakdownItem(
@@ -25,13 +25,13 @@ data class AppBreakdownItem(
     val appName: String,
     val icon: android.graphics.drawable.Drawable?,
     val totalMs: Long,
-    val percentOfTotal: Int
+    val percentOfTotal: Int,
 )
 
 data class InsightObservation(
     val type: ObservationType,
     val title: String,
-    val body: String
+    val body: String,
 )
 
 enum class ObservationType {

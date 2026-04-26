@@ -14,7 +14,7 @@ data class AppLimitDetail(
     val isEnabled: Boolean,
     val isBlockedInFocus: Boolean,
     val allowSnooze: Boolean,
-    val snoozeDurationMinutes: Int
+    val snoozeDurationMinutes: Int,
 ) {
     val isOverLimit: Boolean get() = todayUsedMs > dailyLimitMs
     val overageMs: Long get() = (todayUsedMs - dailyLimitMs).coerceAtLeast(0L)
@@ -28,5 +28,5 @@ data class UpdateLimitRequest(
     val isEnabled: Boolean,
     val isBlockedInFocus: Boolean,
     val allowSnooze: Boolean,
-    val snoozeDurationMinutes: Int
+    val snoozeDurationMinutes: Int,
 )

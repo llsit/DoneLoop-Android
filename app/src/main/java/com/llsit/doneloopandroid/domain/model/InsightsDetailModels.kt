@@ -18,12 +18,12 @@ data class InsightsDetail(
     val nightPercent: Int,       // midnight–6am
     val appBreakdown: List<AppBreakdownItem>,
     val currentStreak: Int,
-    val observations: List<InsightObservation>
+    val observations: List<InsightObservation>,
 )
 
 data class HourlyUsage(
     val hour: Int,               // 0–23
     val totalMs: Long,
     val isPeak: Boolean = false,
-    val isNight: Boolean = false  // 0–5
+    val isNight: Boolean = false, // 0–5
 )

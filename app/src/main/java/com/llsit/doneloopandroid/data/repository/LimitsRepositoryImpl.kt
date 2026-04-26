@@ -1,6 +1,7 @@
 package com.llsit.doneloopandroid.data.repository
 
 import com.llsit.doneloopandroid.data.local.dao.LimitsDao
+import com.llsit.doneloopandroid.data.local.entity.AppLimitEntity
 import com.llsit.doneloopandroid.data.local.entity.toDomain
 import com.llsit.doneloopandroid.domain.model.AppLimit
 import com.llsit.doneloopandroid.domain.model.LimitsHitResult
@@ -28,7 +29,7 @@ class LimitsRepositoryImpl(
 
     override suspend fun setLimit(packageName: String, dailyLimitMs: Long, blockInFocus: Boolean) {
         dao.upsert(
-            com.llsit.doneloopandroid.data.local.entity.AppLimit(
+            AppLimitEntity(
                 packageName = packageName,
                 dailyLimitMs = dailyLimitMs,
                 isBlockedInFocus = blockInFocus,
@@ -58,13 +59,13 @@ class LimitsRepositoryImpl(
     override suspend fun getLimitsHitCount(start: Long, end: Long): LimitsHitResult {
         val limits = dao.getAllLimits()
         val usage = usageRepo.getUsageForRange(start, end)
-        
+
         var totalHits = 0
         var appsHit = 0
 
         limits.forEach { limit ->
             if (!limit.isEnabled) return@forEach
-            
+
             val used = usage.find { it.packageName == limit.packageName }?.totalTimeMs ?: 0L
             if (used >= limit.dailyLimitMs) {
                 totalHits++

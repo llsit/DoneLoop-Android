@@ -7,5 +7,5 @@ data class AppUsageStat(
     val appName: String,
     val icon: Drawable?,
     val totalTimeMs: Long,
-    val lastUsed: Long
+    val lastUsed: Long,
 )
