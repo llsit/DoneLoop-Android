@@ -43,3 +43,6 @@ data class FocusActiveKey(
 
 @Serializable
 data object InsightsDetailKey : NavKey    // weekly deep dive
+
+@Serializable
+data object FocusHistoryKey : NavKey

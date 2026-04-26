@@ -9,7 +9,6 @@ import com.llsit.doneloopandroid.domain.model.WeeklyInsights
 import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
 import com.llsit.doneloopandroid.domain.repository.FocusRepository
 import com.llsit.doneloopandroid.domain.repository.InsightsDetailRepository
-import com.llsit.doneloopandroid.domain.repository.InsightsRepository
 import com.llsit.doneloopandroid.domain.repository.LimitsRepository
 import com.llsit.doneloopandroid.features.dashboard.DayUsage
 import java.util.Calendar
@@ -17,8 +16,7 @@ import java.util.Calendar
 class InsightsDetailRepositoryImpl(
     private val usageRepo: AppUsageRepository,
     private val focusRepo: FocusRepository,
-    private val limitsRepo: LimitsRepository,
-    private val insightsRepo: InsightsRepository
+    private val limitsRepo: LimitsRepository
 ) : InsightsDetailRepository {
 
     override suspend fun getInsightsDetail(
@@ -65,7 +63,6 @@ class InsightsDetailRepositoryImpl(
         val safeTotal = (morningMs + afternoonMs + eveningMs + nightMs).coerceAtLeast(1L)
 
         // App breakdown with limit hit count
-        val limits = limitsRepo.getAllLimits()
         val appBreakdown = allStats.take(8).map { stat ->
             val pct = ((stat.totalTimeMs.toFloat() / currTotal.coerceAtLeast(1L)) * 100).toInt()
             AppBreakdownItem(

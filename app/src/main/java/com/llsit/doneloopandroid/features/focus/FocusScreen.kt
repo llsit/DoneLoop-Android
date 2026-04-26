@@ -59,11 +59,11 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun FocusScreen(
     onStartSession: (durationMinutes: Int, sessionId: Int) -> Unit,
+    onOpenHistory: () -> Unit,
     viewModel: FocusViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val coroutineScope = rememberCoroutineScope()
-    val context = LocalContext.current
 
     val presets = listOf(15, 25, 45, 60)
     var showCustomPicker by remember { mutableStateOf(false) }
@@ -90,7 +90,7 @@ fun FocusScreen(
                 fontWeight = FontWeight.Medium,
                 color = TextPrimary
             )
-            TextButton(onClick = { /* navigate to history */ }) {
+            TextButton(onClick = { onOpenHistory() }) {
                 Text("History", fontSize = 12.sp, color = AmberMid)
             }
         }

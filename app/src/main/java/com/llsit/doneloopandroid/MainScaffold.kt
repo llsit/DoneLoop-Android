@@ -17,6 +17,7 @@ import com.llsit.doneloopandroid.core.navigation.BottomTab
 import com.llsit.doneloopandroid.core.navigation.DashboardKey
 import com.llsit.doneloopandroid.core.navigation.DoneLoopBottomBar
 import com.llsit.doneloopandroid.core.navigation.FocusActiveKey
+import com.llsit.doneloopandroid.core.navigation.FocusHistoryKey
 import com.llsit.doneloopandroid.core.navigation.FocusKey
 import com.llsit.doneloopandroid.core.navigation.InsightsDetailKey
 import com.llsit.doneloopandroid.core.navigation.InsightsKey
@@ -26,6 +27,7 @@ import com.llsit.doneloopandroid.features.applimit.AppLimitDetailScreen
 import com.llsit.doneloopandroid.features.dashboard.DashboardScreen
 import com.llsit.doneloopandroid.features.focus.FocusScreen
 import com.llsit.doneloopandroid.features.focusactive.FocusActiveScreen
+import com.llsit.doneloopandroid.features.focushistory.FocusHistoryScreen
 import com.llsit.doneloopandroid.features.insights.InsightsScreen
 import com.llsit.doneloopandroid.features.insightsdetail.InsightsDetailScreen
 import com.llsit.doneloopandroid.features.limits.AppPickerScreen
@@ -111,7 +113,8 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
                 FocusScreen(
                     onStartSession = { minutes, sessionId ->
                         navigator.openFocusSession(minutes, sessionId)
-                    }
+                    },
+                    onOpenHistory = { navigator.navigateTo(FocusHistoryKey) }
                 )
             }
 
@@ -138,7 +141,13 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
 
             // ── Settings tab ──────────────────────────────────────────────────
             entry<SettingsKey> {
-                SettingsScreen()
+                SettingsScreen(
+                    onShowPaywall = {}
+                )
+            }
+
+            entry<FocusHistoryKey> {
+                FocusHistoryScreen(onBack = { navigator.goBack() })
             }
         }
     )

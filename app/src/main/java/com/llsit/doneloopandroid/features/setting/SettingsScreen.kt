@@ -74,7 +74,8 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun SettingsScreen(
-    viewModel: SettingsViewModel = koinViewModel()
+    viewModel: SettingsViewModel = koinViewModel(),
+    onShowPaywall: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -89,7 +90,7 @@ fun SettingsScreen(
     LaunchedEffect(Unit) {
         viewModel.event.collect { event ->
             when (event) {
-                is SettingsEvent.ShowPaywall -> showPaywall = true
+                is SettingsEvent.ShowPaywall -> onShowPaywall()
                 is SettingsEvent.DataReset -> { /* show toast */
                 }
             }

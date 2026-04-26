@@ -3,6 +3,7 @@ package com.llsit.doneloopandroid
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
@@ -65,7 +66,9 @@ fun MainScreen(prefs: SharedPreferences, viewModel: MainViewModel = koinViewMode
                     val onboardingDone = prefs.getBoolean("onboarding_done", false)
 
                     val navigator = rememberAppNavigator(startOnboarding = !onboardingDone)
-
+                    BackHandler(enabled = navigator.activeTabBackStack.size > 1) {
+                        navigator.goBack()
+                    }
                     CompositionLocalProvider(LocalNavigator provides navigator) {
                         RootNavDisplay(navigator = navigator)
                     }

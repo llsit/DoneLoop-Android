@@ -3,6 +3,7 @@ package com.llsit.doneloopandroid.di
 import android.app.AppOpsManager
 import android.content.Context
 import android.content.SharedPreferences
+import com.llsit.doneloopandroid.core.util.NotificationHelper
 import com.llsit.doneloopandroid.data.local.AppDatabase
 import com.llsit.doneloopandroid.data.repository.AppUsageRepositoryImpl
 import com.llsit.doneloopandroid.data.repository.FocusRepositoryImpl
@@ -16,6 +17,7 @@ import com.llsit.doneloopandroid.domain.repository.PermissionRepository
 import com.llsit.doneloopandroid.domain.repository.SettingsRepository
 import com.llsit.doneloopandroid.features.focus.FocusViewModel
 import com.llsit.doneloopandroid.features.focusactive.FocusActiveViewModel
+import com.llsit.doneloopandroid.features.focushistory.FocusHistoryViewModel
 import com.llsit.doneloopandroid.features.limits.LimitsViewModel
 import com.llsit.doneloopandroid.features.main.MainViewModel
 import com.llsit.doneloopandroid.features.onboarding.OnboardingViewModel
@@ -67,6 +69,7 @@ val storageModule = module {
     single {
         androidContext().getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
     }
+    single { NotificationHelper(androidContext()) }
 }
 
 val repositoryModule = module {
@@ -100,6 +103,7 @@ val focusModule = module {
             focusRepo = get()
         )
     }
+    viewModel { FocusHistoryViewModel(get()) }
 }
 
 val settingModule = module {
