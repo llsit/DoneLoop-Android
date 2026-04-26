@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.data.repository
 
+import com.llsit.doneloopandroid.core.getStartOfDay
 import com.llsit.doneloopandroid.domain.model.AppBreakdownItem
 import com.llsit.doneloopandroid.domain.model.InsightsPeriod
 import com.llsit.doneloopandroid.domain.model.WeeklyInsights
@@ -112,7 +113,7 @@ class InsightsRepositoryImpl(
             val start = getStartOfDay(-daysAgo)
             val end = start + 24 * 60 * 60 * 1000L - 1
             val cal = Calendar.getInstance().apply { timeInMillis = start }
-            val dow = cal.get(Calendar.DAY_OF_WEEK)
+            val dow = cal[Calendar.DAY_OF_WEEK]
             val label = if (daysAgo == 0) "Today"
             else dayLabels[(dow + 5) % 7]
             Triple(start, end, label)
@@ -135,13 +136,4 @@ class InsightsRepositoryImpl(
             )
         }
     }
-
-    private fun getStartOfDay(offsetDays: Int = 0): Long =
-        Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-            add(Calendar.DAY_OF_YEAR, offsetDays)
-        }.timeInMillis
 }

@@ -7,10 +7,12 @@ import com.llsit.doneloopandroid.data.local.AppDatabase
 import com.llsit.doneloopandroid.data.repository.AppUsageRepositoryImpl
 import com.llsit.doneloopandroid.data.repository.FocusRepositoryImpl
 import com.llsit.doneloopandroid.data.repository.LimitsRepositoryImpl
+import com.llsit.doneloopandroid.data.repository.PermissionRepositoryImpl
 import com.llsit.doneloopandroid.data.repository.SettingsRepositoryImpl
 import com.llsit.doneloopandroid.domain.repository.AppUsageRepository
 import com.llsit.doneloopandroid.domain.repository.FocusRepository
 import com.llsit.doneloopandroid.domain.repository.LimitsRepository
+import com.llsit.doneloopandroid.domain.repository.PermissionRepository
 import com.llsit.doneloopandroid.domain.repository.SettingsRepository
 import com.llsit.doneloopandroid.features.focus.FocusViewModel
 import com.llsit.doneloopandroid.features.focusactive.FocusActiveViewModel
@@ -72,6 +74,9 @@ val repositoryModule = module {
     single<LimitsRepository> { LimitsRepositoryImpl(get(), get()) }
     single<SettingsRepository> { SettingsRepositoryImpl(get(), androidContext()) }
     single<FocusRepository> { FocusRepositoryImpl(get()) }
+    single<PermissionRepository> {
+        PermissionRepositoryImpl(androidContext(), get(), androidContext().packageName)
+    }
 }
 
 val viewModelModule = module {

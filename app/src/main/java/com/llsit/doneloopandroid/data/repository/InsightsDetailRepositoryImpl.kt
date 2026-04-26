@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.data.repository
 
+import com.llsit.doneloopandroid.core.getStartOfDay
 import com.llsit.doneloopandroid.domain.model.AppBreakdownItem
 import com.llsit.doneloopandroid.domain.model.HourlyUsage
 import com.llsit.doneloopandroid.domain.model.InsightsDetail
@@ -175,11 +176,4 @@ class InsightsDetailRepositoryImpl(
             Triple(s - offset, e - offset, l)
         }
     }
-
-    private fun getStartOfDay(offsetDays: Int = 0): Long =
-        Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-            add(Calendar.DAY_OF_YEAR, offsetDays)
-        }.timeInMillis
 }

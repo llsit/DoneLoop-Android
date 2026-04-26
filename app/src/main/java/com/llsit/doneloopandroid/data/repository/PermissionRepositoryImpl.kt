@@ -10,15 +10,16 @@ import com.llsit.doneloopandroid.domain.model.PermissionsState
 import com.llsit.doneloopandroid.domain.repository.PermissionRepository
 
 class PermissionRepositoryImpl(
-    private val context: Context
+    private val context: Context,
+    private val appOps: AppOpsManager,
+    private val packageName: String
 ) : PermissionRepository {
 
     override fun checkUsageAccess(): PermissionStatus {
-        val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
         val mode = appOps.checkOpNoThrow(
             AppOpsManager.OPSTR_GET_USAGE_STATS,
             android.os.Process.myUid(),
-            context.packageName
+            packageName
         )
         return if (mode == AppOpsManager.MODE_ALLOWED)
             PermissionStatus.GRANTED

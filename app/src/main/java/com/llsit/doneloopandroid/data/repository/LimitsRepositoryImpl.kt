@@ -56,7 +56,6 @@ class LimitsRepositoryImpl(
     }
 
     override suspend fun getLimitsHitCount(start: Long, end: Long): LimitsHitResult {
-        // Cross-reference usage vs limits for the period
         val limits = dao.getAllLimits()
         val usage = usageRepo.getUsageForRange(start, end)
         

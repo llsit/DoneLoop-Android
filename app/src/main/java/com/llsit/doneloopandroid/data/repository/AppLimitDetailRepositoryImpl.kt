@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.data.repository
 
+import com.llsit.doneloopandroid.core.getStartOfDay
 import com.llsit.doneloopandroid.domain.model.AppLimitDetail
 import com.llsit.doneloopandroid.domain.model.UpdateLimitRequest
 import com.llsit.doneloopandroid.domain.repository.AppLimitDetailRepository
@@ -68,11 +69,4 @@ class AppLimitDetailRepositoryImpl(
             DayUsage(label = label, totalMs = total, isToday = daysAgo == 0)
         }
     }
-
-    private fun getStartOfDay(offsetDays: Int = 0): Long =
-        Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-            add(Calendar.DAY_OF_YEAR, offsetDays)
-        }.timeInMillis
 }
