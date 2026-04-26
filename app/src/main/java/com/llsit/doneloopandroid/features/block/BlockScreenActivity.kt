@@ -1,12 +1,13 @@
 package com.llsit.doneloopandroid.features.block
 
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.llsit.doneloopandroid.core.service.BlockReason
-import com.llsit.doneloopandroid.core.service.BlockerAccessibilityService
 import com.llsit.doneloopandroid.core.service.SnoozeBroadcastReceiver
 import com.llsit.doneloopandroid.ui.theme.DoneLoopAndroidTheme
 
@@ -25,7 +26,7 @@ class BlockScreenActivity : ComponentActivity() {
 
         val packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME) ?: ""
         val reason = BlockReason.valueOf(
-            intent.getStringExtra(EXTRA_REASON) ?: BlockReason.LIMIT_REACHED.name
+            intent.getStringExtra(EXTRA_REASON) ?: BlockReason.LIMIT_REACHED.name,
         )
         val limitMs = intent.getLongExtra(EXTRA_LIMIT_MS, 0L)
         val usedMs = intent.getLongExtra(EXTRA_USED_MS, 0L)
@@ -57,23 +58,18 @@ class BlockScreenActivity : ComponentActivity() {
             Intent(Intent.ACTION_MAIN).apply {
                 addCategory(Intent.CATEGORY_HOME)
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
+            },
         )
         finish()
     }
 
     private fun snoozeAndClose(packageName: String, minutes: Int) {
-        // Tell the service to snooze this app
-        BlockerAccessibilityService::class.java.let {
-            // Access running service instance via companion
-        }
-        // Use a broadcast instead — cleaner
         sendBroadcast(
             Intent(SnoozeBroadcastReceiver.ACTION_SNOOZE).apply {
                 putExtra(SnoozeBroadcastReceiver.EXTRA_PACKAGE, packageName)
                 putExtra(SnoozeBroadcastReceiver.EXTRA_MINUTES, minutes)
-                setPackage(packageName)
-            }
+                setPackage(this@BlockScreenActivity.packageName)
+            },
         )
         goHome()
     }
@@ -85,9 +81,17 @@ class BlockScreenActivity : ComponentActivity() {
 
     private fun getAppLabel(packageName: String): String {
         return try {
-            val info = packageManager.getApplicationInfo(packageName, 0)
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                packageManager.getApplicationInfo(
+                    packageName,
+                    PackageManager.ApplicationInfoFlags.of(0),
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                packageManager.getApplicationInfo(packageName, 0)
+            }
             packageManager.getApplicationLabel(info).toString()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             packageName
         }
     }
@@ -95,7 +99,7 @@ class BlockScreenActivity : ComponentActivity() {
     private fun getAppIcon(packageName: String): android.graphics.drawable.Drawable? {
         return try {
             packageManager.getApplicationIcon(packageName)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }

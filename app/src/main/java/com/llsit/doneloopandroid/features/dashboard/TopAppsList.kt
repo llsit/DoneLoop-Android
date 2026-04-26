@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.features.dashboard
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.llsit.doneloopandroid.core.toHoursMinutes
 
 @Composable
@@ -83,11 +85,11 @@ fun AppUsageRow(app: AppUsageItem) {
             contentAlignment = Alignment.Center
         ) {
             app.icon?.let {
-//                Image(
-//                    painter = rememberDrawablePainter(it),
-//                    contentDescription = app.appName,
-//                    modifier = Modifier.size(28.dp)
-//                )
+                Image(
+                    painter = rememberDrawablePainter(it),
+                    contentDescription = app.appName,
+                    modifier = Modifier.size(28.dp)
+                )
             }
         }
 
@@ -119,9 +121,17 @@ fun AppUsageRow(app: AppUsageItem) {
 
         // Time
         Column(horizontalAlignment = Alignment.End) {
-            Text(app.usedMs.toHoursMinutes(), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                app.usedMs.toHoursMinutes(),
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
             app.limitMs?.let {
-                Text("/ ${it.toHoursMinutes()}", fontSize = 10.sp, color = MaterialTheme.colorScheme.outline)
+                Text(
+                    "/ ${it.toHoursMinutes()}",
+                    fontSize = 10.sp,
+                    color = MaterialTheme.colorScheme.outline
+                )
             }
         }
     }

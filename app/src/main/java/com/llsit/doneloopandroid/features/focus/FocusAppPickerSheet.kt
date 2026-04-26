@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.features.focus
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.llsit.doneloopandroid.core.toHoursMinutes
 import com.llsit.doneloopandroid.domain.model.AppUsageStat
 import com.llsit.doneloopandroid.ui.theme.Cream
@@ -211,13 +213,13 @@ fun FocusAppPickerSheet(
                                     .background(CreamCard),
                                 contentAlignment = Alignment.Center
                             ) {
-//                                app.icon?.let {
-//                                    Image(
-//                                        painter = rememberDrawablePainter(it),
-//                                        contentDescription = app.appName,
-//                                        modifier = Modifier.size(32.dp)
-//                                    )
-//                                }
+                                app.icon?.let {
+                                    Image(
+                                        painter = rememberDrawablePainter(it),
+                                        contentDescription = app.appName,
+                                        modifier = Modifier.size(32.dp)
+                                    )
+                                }
                             }
 
                             // Name + usage

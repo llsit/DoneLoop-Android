@@ -153,8 +153,7 @@ fun InsightsDetailScreen(
             // App breakdown
             SectionLabel("App breakdown")
             DetailAppBreakdown(
-                apps = detail.appBreakdown,
-                totalMs = detail.totalMs
+                apps = detail.appBreakdown
             )
 
             // Streak card

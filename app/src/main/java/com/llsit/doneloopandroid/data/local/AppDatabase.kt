@@ -6,11 +6,11 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.llsit.doneloopandroid.data.local.dao.FocusSessionDao
 import com.llsit.doneloopandroid.data.local.dao.LimitsDao
-import com.llsit.doneloopandroid.data.local.entity.AppLimit
+import com.llsit.doneloopandroid.data.local.entity.AppLimitEntity
 import com.llsit.doneloopandroid.data.local.entity.FocusSession
 
 @Database(
-    entities = [AppLimit::class, FocusSession::class],
+    entities = [AppLimitEntity::class, FocusSession::class],
     version = 1,
     exportSchema = false
 )

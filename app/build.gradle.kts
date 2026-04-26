@@ -61,7 +61,6 @@ dependencies {
     // Database
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    implementation(libs.androidx.ui)
     ksp(libs.androidx.room.compiler)
 
     // Background jobs
@@ -75,6 +74,7 @@ dependencies {
 
     // Coil
     implementation(libs.coil.compose)
+    implementation(libs.accompanist.drawablepainter)
 
     // Koin
     implementation(libs.koin.android)

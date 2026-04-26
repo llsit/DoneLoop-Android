@@ -46,7 +46,7 @@ fun MainScaffold(navigator: AppNavigator) {
             )
         }
     ) { padding ->
-        Box(modifier = Modifier.padding(padding)) {
+        Box(modifier = Modifier.padding(bottom = padding.calculateBottomPadding())) {
             BottomTab.entries.forEach { tab ->
                 val isActive = navigator.currentTab == tab
                 AnimatedVisibility(
@@ -126,6 +126,10 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
                 )
             }
 
+            entry<FocusHistoryKey> {
+                FocusHistoryScreen(onBack = { navigator.goBack() })
+            }
+
             // ── Insights tab ──────────────────────────────────────────────────
             entry<InsightsKey> {
                 InsightsScreen(
@@ -144,10 +148,6 @@ fun TabNavDisplay(tab: BottomTab, navigator: AppNavigator) {
                 SettingsScreen(
                     onShowPaywall = {}
                 )
-            }
-
-            entry<FocusHistoryKey> {
-                FocusHistoryScreen(onBack = { navigator.goBack() })
             }
         }
     )

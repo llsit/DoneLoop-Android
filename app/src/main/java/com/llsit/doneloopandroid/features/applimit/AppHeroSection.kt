@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.features.applimit
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.llsit.doneloopandroid.domain.model.AppLimitDetail
 import com.llsit.doneloopandroid.ui.theme.CreamCard
 import com.llsit.doneloopandroid.ui.theme.TextPrimary
@@ -37,13 +39,13 @@ fun AppHeroSection(detail: AppLimitDetail) {
                 .background(CreamCard),
             contentAlignment = Alignment.Center
         ) {
-//            detail.icon?.let {
-//                Image(
-//                    painter = rememberDrawablePainter(it),
-//                    contentDescription = detail.appName,
-//                    modifier = Modifier.size(48.dp)
-//                )
-//            }
+            detail.icon?.let {
+                Image(
+                    painter = rememberDrawablePainter(it),
+                    contentDescription = detail.appName,
+                    modifier = Modifier.size(48.dp)
+                )
+            }
         }
         Spacer(Modifier.height(10.dp))
         Text(

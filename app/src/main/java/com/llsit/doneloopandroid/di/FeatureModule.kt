@@ -11,6 +11,7 @@ import com.llsit.doneloopandroid.features.applimit.AppLimitDetailViewModel
 import com.llsit.doneloopandroid.features.dashboard.DashboardViewModel
 import com.llsit.doneloopandroid.features.focus.FocusViewModel
 import com.llsit.doneloopandroid.features.focusactive.FocusActiveViewModel
+import com.llsit.doneloopandroid.features.focushistory.FocusHistoryViewModel
 import com.llsit.doneloopandroid.features.insights.InsightsViewModel
 import com.llsit.doneloopandroid.features.insightsdetail.InsightsDetailViewModel
 import com.llsit.doneloopandroid.features.limits.LimitsViewModel
@@ -74,6 +75,7 @@ val focusModule = module {
             focusRepo = get()
         )
     }
+    viewModel { FocusHistoryViewModel(get()) }
 }
 
 val settingModule = module {

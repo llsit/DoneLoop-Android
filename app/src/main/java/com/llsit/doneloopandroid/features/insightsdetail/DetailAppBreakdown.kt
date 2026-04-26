@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.features.insightsdetail
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.llsit.doneloopandroid.core.toHoursMinutes
 import com.llsit.doneloopandroid.domain.model.AppBreakdownItem
 import com.llsit.doneloopandroid.ui.theme.Amber
@@ -35,8 +37,7 @@ import com.llsit.doneloopandroid.ui.theme.TextTertiary
 
 @Composable
 fun DetailAppBreakdown(
-    apps: List<AppBreakdownItem>,
-    totalMs: Long
+    apps: List<AppBreakdownItem>
 ) {
     Column(
         modifier = Modifier
@@ -71,13 +72,13 @@ fun DetailAppBreakdown(
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
-//                    app.icon?.let {
-//                        Image(
-//                            painter           = rememberDrawablePainter(it),
-//                            contentDescription = app.appName,
-//                            modifier          = Modifier.size(24.dp)
-//                        )
-//                    }
+                    app.icon?.let {
+                        Image(
+                            painter = rememberDrawablePainter(it),
+                            contentDescription = app.appName,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
 
                 // Name + bar

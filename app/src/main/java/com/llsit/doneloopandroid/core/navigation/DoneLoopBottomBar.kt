@@ -9,6 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.llsit.doneloopandroid.ui.theme.Amber
@@ -57,9 +59,9 @@ fun DoneLoopBottomBar(
 // Extension — thin top border without elevation shadow
 fun Modifier.drawTopBorder(): Modifier = this.drawBehind {
     drawLine(
-        color = androidx.compose.ui.graphics.Color(0xFFD3D1C7),
-        start = androidx.compose.ui.geometry.Offset(0f, 0f),
-        end = androidx.compose.ui.geometry.Offset(size.width, 0f),
+        color = Color(0xFFD3D1C7),
+        start = Offset(0f, 0f),
+        end = Offset(size.width, 0f),
         strokeWidth = 0.5.dp.toPx(),
     )
 }

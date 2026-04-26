@@ -22,7 +22,7 @@ lifecycleViewmodelNav3 = "2.10.0"
 revenuecat = "10.2.0"
 mpAndroidChart = "v3.1.0"
 coil = "2.7.0"
-ui = "1.10.6"
+accompanist = "0.36.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -72,7 +72,7 @@ revenuecat-purchases = { group = "com.revenuecat.purchases", name = "purchases",
 mpandroidchart = { group = "com.github.PhilJay", name = "MPAndroidChart", version.ref = "mpAndroidChart" }
 
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
-androidx-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "ui" }
+accompanist-drawablepainter = { group = "com.google.accompanist", name = "accompanist-drawablepainter", version.ref = "accompanist" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

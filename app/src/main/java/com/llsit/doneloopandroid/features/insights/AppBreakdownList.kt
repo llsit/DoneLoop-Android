@@ -1,5 +1,6 @@
 package com.llsit.doneloopandroid.features.insights
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.llsit.doneloopandroid.core.toHoursMinutes
 import com.llsit.doneloopandroid.domain.model.AppBreakdownItem
 import com.llsit.doneloopandroid.ui.theme.Amber
@@ -56,13 +58,13 @@ fun AppBreakdownList(apps: List<AppBreakdownItem>) {
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
-//                    app.icon?.let {
-//                        Image(
-//                            painter = rememberDrawablePainter(it),
-//                            contentDescription = app.appName,
-//                            modifier = Modifier.size(26.dp)
-//                        )
-//                    }
+                    app.icon?.let {
+                        Image(
+                            painter = rememberDrawablePainter(it),
+                            contentDescription = app.appName,
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
                 }
 
                 Column(modifier = Modifier.weight(1f)) {

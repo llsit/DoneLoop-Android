@@ -3,6 +3,7 @@ package com.llsit.doneloopandroid.features.block
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.llsit.doneloopandroid.core.service.BlockReason
 import com.llsit.doneloopandroid.core.toHoursMinutes
 import com.llsit.doneloopandroid.ui.theme.Amber
@@ -65,7 +67,7 @@ fun BlockScreen(
             .background(Cream)
             .padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         // App icon
         Box(
@@ -73,14 +75,14 @@ fun BlockScreen(
                 .size(80.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .background(CreamCard),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             appIcon?.let {
-//                Image(
-//                    painter = rememberDrawablePainter(it),
-//                    contentDescription = appName,
-//                    modifier = Modifier.size(56.dp)
-//                )
+                Image(
+                    painter = rememberDrawablePainter(it),
+                    contentDescription = appName,
+                    modifier = Modifier.size(56.dp),
+                )
             }
         }
 
@@ -95,7 +97,7 @@ fun BlockScreen(
             fontSize = 28.sp,
             fontWeight = FontWeight.Medium,
             color = TextPrimary,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
 
         Spacer(Modifier.height(8.dp))
@@ -112,15 +114,15 @@ fun BlockScreen(
             fontSize = 15.sp,
             color = TextSecondary,
             textAlign = TextAlign.Center,
-            lineHeight = 22.sp
+            lineHeight = 22.sp,
         )
 
-        if (reason == BlockReason.LIMIT_REACHED && overageMs > 0) {
+        if ((reason == BlockReason.LIMIT_REACHED) && (overageMs > 0)) {
             Spacer(Modifier.height(8.dp))
             Text(
                 text = "${overageMs.toHoursMinutes()} over limit",
                 fontSize = 13.sp,
-                color = ErrorRedDark
+                color = ErrorRedDark,
             )
         }
 
@@ -141,8 +143,8 @@ fun BlockScreen(
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = DarkSurface,
-                contentColor = Cream
-            )
+                contentColor = Cream,
+            ),
         ) {
             Text("Take me back", fontSize = 15.sp, fontWeight = FontWeight.Medium)
         }
@@ -153,7 +155,7 @@ fun BlockScreen(
         if (reason == BlockReason.LIMIT_REACHED) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 listOf(5, 15, 30).forEach { minutes ->
                     OutlinedButton(
@@ -164,8 +166,8 @@ fun BlockScreen(
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(0.5.dp, CreamBorder),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = TextSecondary
-                        )
+                            contentColor = TextSecondary,
+                        ),
                     ) {
                         Text("${minutes}m", fontSize = 13.sp)
                     }
@@ -177,7 +179,7 @@ fun BlockScreen(
                 fontSize = 11.sp,
                 color = TextTertiary,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
 
@@ -188,7 +190,7 @@ fun BlockScreen(
             Text(
                 "Edit limit",
                 fontSize = 13.sp,
-                color = AmberMid
+                color = AmberMid,
             )
         }
     }
@@ -212,7 +214,7 @@ fun BlockProgressRing(usedMs: Long, limitMs: Long) {
                 useCenter = false,
                 style = Stroke(stroke, cap = StrokeCap.Round),
                 topLeft = Offset(inset, inset),
-                size = Size(size.width - stroke, size.height - stroke)
+                size = Size(size.width - stroke, size.height - stroke),
             )
             // Fill
             drawArc(
@@ -222,7 +224,7 @@ fun BlockProgressRing(usedMs: Long, limitMs: Long) {
                 useCenter = false,
                 style = Stroke(stroke, cap = StrokeCap.Round),
                 topLeft = Offset(inset, inset),
-                size = Size(size.width - stroke, size.height - stroke)
+                size = Size(size.width - stroke, size.height - stroke),
             )
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -230,7 +232,7 @@ fun BlockProgressRing(usedMs: Long, limitMs: Long) {
                 usedMs.toHoursMinutes(),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
-                color = TextPrimary
+                color = TextPrimary,
             )
             Text("used", fontSize = 11.sp, color = TextSecondary)
         }
