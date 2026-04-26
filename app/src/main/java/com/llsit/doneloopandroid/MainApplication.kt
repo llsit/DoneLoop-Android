@@ -26,7 +26,7 @@ class MainApplication : Application() {
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
             "limit_check",
             ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<LimitCheckWorker>(15, TimeUnit.MINUTES).build()
+            PeriodicWorkRequestBuilder<LimitCheckWorker>(15, TimeUnit.MINUTES).build(),
         )
 
         get<NotificationHelper>().createChannels()

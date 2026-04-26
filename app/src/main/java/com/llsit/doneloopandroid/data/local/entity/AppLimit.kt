@@ -13,8 +13,8 @@ data class AppLimit(
     val updatedAt: Long = System.currentTimeMillis()
 )
 
-fun AppLimit.toDomain(): com.llsit.doneloopandroid.domain.model.AppLimit {
-    return com.llsit.doneloopandroid.domain.model.AppLimit(
+fun AppLimit.toDomain(): AppLimit {
+    return AppLimit(
         packageName = packageName,
         dailyLimitMs = dailyLimitMs,
         isEnabled = isEnabled,
@@ -23,7 +23,7 @@ fun AppLimit.toDomain(): com.llsit.doneloopandroid.domain.model.AppLimit {
     )
 }
 
-fun com.llsit.doneloopandroid.domain.model.AppLimit.toEntity(): AppLimit {
+fun AppLimit.toEntity(): AppLimit {
     return AppLimit(
         packageName = packageName,
         dailyLimitMs = dailyLimitMs,
